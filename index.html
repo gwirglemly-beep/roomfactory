@@ -19,13 +19,16 @@
 <meta property="og:site_name" content="Room Factory">
 <meta property="og:title" content="Room Factory — AI дизайн интерьера по фото">
 <meta property="og:description" content="Загрузите фото комнаты — ИИ создаст дизайн интерьера в выбранном стиле примерно за 1 минуту. Первая генерация — бесплатно.">
-<meta property="og:image" content="images/4jgsqhI.jpg">
+<meta property="og:image" content="https://room-factory.ru/images/og-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="672">
+<link rel="image_src" href="https://room-factory.ru/images/og-preview.jpg">
 <meta property="og:url" content="https://room-factory.ru/">
 <meta property="og:locale" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Room Factory — AI дизайн интерьера по фото">
 <meta name="twitter:description" content="Загрузите фото комнаты — ИИ создаст дизайн интерьера в выбранном стиле примерно за 1 минуту. Первая генерация — бесплатно.">
-<meta name="twitter:image" content="images/4jgsqhI.jpg">
+<meta name="twitter:image" content="https://room-factory.ru/images/og-preview.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,7 +50,7 @@
       "applicationCategory": "DesignApplication",
       "operatingSystem": "Any (Web)",
       "inLanguage": "ru-RU",
-      "image": "images/4jgsqhI.jpg",
+      "image": "https://room-factory.ru/images/og-preview.jpg",
       "offers": {
         "@type": "Offer",
         "priceCurrency": "RUB",
@@ -1208,12 +1211,8 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
                 <button class="opt-btn" data-group="store" data-key="interioriya" data-val="interioriya">Интериория</button>
                 <button class="opt-btn" data-group="store" data-key="svmebel" data-val="svmebel">SV-Мебель</button>
                 <button class="opt-btn" data-group="store" data-key="vashamebel" data-val="vashamebel">ВашаМебель</button>
-                <button class="opt-btn" data-group="store" data-key="mebeldlyavannoyaquaton" data-val="mebeldlyavannoyaquaton">Мебель для ванной Aquaton</button>
                 <button class="opt-btn" data-group="store" data-key="viendbifabrikamebeli" data-val="viendbifabrikamebeli">Ви Энд Би Фабрика мебели</button>
-                <button class="opt-btn" data-group="store" data-key="lombermebelnayafabrika" data-val="lombermebelnayafabrika">"Ломбер"- мебельная фабрика</button>
                 <button class="opt-btn" data-group="store" data-key="mebel24" data-val="mebel24">Мебель 24</button>
-                <button class="opt-btn" data-group="store" data-key="nontonkompyuternyestoly" data-val="nontonkompyuternyestoly">Нонтон компьютерные столы</button>
-                <button class="opt-btn" data-group="store" data-key="kuhonnyyuglovoygarniturlayntal" data-val="kuhonnyyuglovoygarniturlayntal">Кухонный угловой гарнитур Лайн Тальк, 1000х2200 мм, фасады М</button>
                 <button class="opt-btn" data-group="store" data-key="novayakuhnya" data-val="novayakuhnya">Новая кухня</button>
               </div>
             </div>
@@ -6349,8 +6348,8 @@ function isBathroomItem(p) {
 }
 function roomFilteredItems(items, roomKey) {
   if (roomKey === 'bathroom') {
-    const bath = items.filter(isBathroomItem);
-    if (bath.length) items = bath;
+    // В ванную — только вещи для ванной (плюс зеркала и светильники). Никаких диванов и кроватей.
+    return items.filter(p => { const n = p.name.toLowerCase(); return !/прихож|трюмо|кухон|кухн/.test(n) && (isBathroomItem(p) || /зеркал|светильник|полотенц/.test(n)); });
   } else {
     items = items.filter(p => !isBathroomItem(p));
   }
@@ -6392,13 +6391,58 @@ function pickFurnitureHint(storeKey, styleKey, roomKey) {
 // Подбор мебели для генерации.
 // Магазин не выбран — берём из всех магазинов. Магазин выбран — сначала его вещи (по одной каждого типа),
 // недостающие типы (например, диван, если у фирмы только тумбы) добираем из других магазинов того же стиля.
+// Итоговая смета не должна превышать бюджет мебели, указанный пользователем.
+// Убираем самые дорогие второстепенные вещи (главный предмет комнаты — кровать, диван... — сохраняем).
+function withinBudgetCap(items) {
+  if (!sel.budgetMax) return items;
+  const cap = sel.budgetMax * 0.6;
+  return items.filter(p => { const pr = parsePriceRub(p.price); return !pr || pr <= cap; });
+}
+function fitFurnitureToBudget(items, roomKey) {
+  const budget = sel.budgetMax;
+  if (!budget || !items.length) return items;
+  const mustByRoom = { 'bedroom': ['кровать'], 'children room': ['кровать'], 'living room': ['диван'], 'kitchen': ['обеденн', 'стол'], 'home office': ['стол'], 'hallway': ['шкаф', 'банкетк', 'вешалк'] };
+  const mustKeys = mustByRoom[roomKey] || [];
+  const isMust = p => mustKeys.some(k => p.name.toLowerCase().includes(k));
+  let res = items.slice();
+  const total = () => res.reduce((sum, p) => sum + parsePriceRub(p.price), 0);
+  while (res.length > 1 && total() > budget) {
+    let idx = -1, max = -1;
+    res.forEach((p, i) => { const pr = parsePriceRub(p.price); if (!isMust(p) && pr > max) { max = pr; idx = i; } });
+    if (idx < 0) res.forEach((p, i) => { const pr = parsePriceRub(p.price); if (pr > max) { max = pr; idx = i; } });
+    res.splice(idx, 1);
+  }
+  return res;
+}
 function pickFurnitureImages(storeKey, styleKey, roomKey, maxCount) {
+  let items = pickFurnitureImagesRaw(storeKey, styleKey, roomKey, maxCount);
+  // Главный предмет комнаты (кровать в спальне, диван в гостиной...) обязателен. Если в этом стиле его нет —
+  // берём подходящий по бюджету из любого стиля (сначала у выбранного магазина, потом у остальных).
+  const mustByRoom = { 'bedroom': ['кровать'], 'children room': ['кровать'], 'living room': ['диван'] };
+  const mustKeys = mustByRoom[roomKey];
+  const isMust = p => { const n = p.name.toLowerCase(); return mustKeys.some(k => n.includes(k)) && !(mustKeys[0] === 'кровать' && n.includes('диван')); };
+  if (mustKeys && !items.some(isMust)) {
+    const storeOrder = storeKey ? [storeKey].concat(Object.keys(storeCatalogs).filter(k => k !== storeKey)) : Object.keys(storeCatalogs);
+    for (const sk of storeOrder) {
+      const all = [].concat(...Object.values(storeCatalogs[sk] || {}));
+      const cands = withinBudgetCap(roomFilteredItems(all, roomKey)).filter(p => p.img && isMust(p));
+      if (cands.length) {
+        const typeOf = p => { const nm = p.name.toLowerCase(); return Object.keys(furnitureTypeSearch).find(t => furnitureTypeSearch[t].some(k => nm.includes(k))); };
+        const must = cands[Math.floor(Math.random() * cands.length)];
+        items = [must].concat(items.filter(p => !typeOf(must) || typeOf(p) !== typeOf(must))).slice(0, maxCount || 6);
+        break;
+      }
+    }
+  }
+  return fitFurnitureToBudget(items, roomKey);
+}
+function pickFurnitureImagesRaw(storeKey, styleKey, roomKey, maxCount) {
   maxCount = maxCount || 6;
   const typeOf = p => { const nm = p.name.toLowerCase(); return Object.keys(furnitureTypeSearch).find(t => furnitureTypeSearch[t].some(k => nm.includes(k))); };
   // Если в этом стиле у магазина(ов) пусто — подходящие для комнаты вещи из других стилей, по одной каждого типа.
   const anyStyleItems = (keys, limit) => {
     let all = [];
-    keys.forEach(sk => { const store = storeCatalogs[sk] || {}; Object.keys(store).forEach(k => { all = all.concat(roomFilteredItems(store[k], roomKey)); }); });
+    keys.forEach(sk => { const store = storeCatalogs[sk] || {}; Object.keys(store).forEach(k => { all = all.concat(withinBudgetCap(roomFilteredItems(store[k], roomKey))); }); });
     all.sort(() => Math.random() - 0.5);
     const res = [], seenTypes = new Set();
     for (const p of all) {
@@ -6455,6 +6499,8 @@ function pickFurnitureFromStore(storeKey, styleKey, roomKey, maxCount, opts) {
   let items = resolveCatalogItems(storeKey, styleKey);
   if (!items.length) return [];
   items = roomFilteredItems(items, roomKey);
+  // Одна вещь не может съедать больше 60% бюджета мебели — иначе смета вылетает за бюджет (кровать 170 000 ₽ при бюджете 100 000 ₽).
+  items = withinBudgetCap(items);
   // Не берём товары, в названии которых указан цвет вне выбранной гаммы (если после этого остаётся хотя бы 4 товара).
   const paletteForbidden = [
     ['monochrome', ['зелен', 'зелён', 'красн', 'розов', 'желт', 'жёлт', 'оранж', 'фиолет', 'син', 'голуб', 'бирюз', 'беж', 'коричнев', 'терракот', 'оливк', 'бордов', 'сирен', 'лаванд', 'золот', 'латун', 'орех', 'дуб']],
@@ -6514,7 +6560,7 @@ function pickFurnitureFromStore(storeKey, styleKey, roomKey, maxCount, opts) {
     let extra = [];
     (storeKey ? [storeKey] : Object.keys(storeCatalogs)).forEach(sk => {
       const storeAll = storeCatalogs[sk] || {};
-      Object.keys(storeAll).forEach(k => { if (k !== styleKey) extra = extra.concat(roomFilteredItems(storeAll[k], roomKey)); });
+      Object.keys(storeAll).forEach(k => { if (k !== styleKey) extra = extra.concat(withinBudgetCap(roomFilteredItems(storeAll[k], roomKey))); });
     });
     if (forbiddenEntry) extra = extra.filter(p => !forbiddenEntry[1].some(k => p.name.toLowerCase().includes(k)));
     extra.sort(() => Math.random() - 0.5);
@@ -7122,7 +7168,9 @@ document.getElementById('genBtn').addEventListener('click', async () => {
       const matchedHeader = res.headers.get('X-Matched-Items');
       const keepIdx = matchedHeader ? matchedHeader.split(',').filter(x => x !== '').map(Number) : [];
       const usedItems = selectedFurnitureItems.map((p, i) => ({ p, i })).filter(x => usedIdx.includes(x.i));
-      selectedFurnitureItems = usedItems.filter(x => keepIdx.includes(x.i)).concat(usedItems.filter(x => !keepIdx.includes(x.i))).map(x => x.p);
+      // Показываем только то, что ИИ реально нарисовал (проверка по картинке). Если проверка не сработала — всё отправленное.
+      const drawn = usedItems.filter(x => keepIdx.includes(x.i));
+      selectedFurnitureItems = (matchedHeader !== null && drawn.length ? drawn : usedItems).map(x => x.p);
     }
     const blob = await res.blob();
     const displayBlob = await applyWatermark(blob);
