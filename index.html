@@ -6280,6 +6280,11 @@ novayakuhnya: {
   boho: []
 },
 };
+// Не мебель и не декор (столовые приборы, контейнеры, краска, цоколь, панели и т.п.) — в дизайны и смету не берём.
+const NON_FURNITURE_RE = /столов\S* прибор|контейнер|бордюрн|^(выдвижной |настольный )?органайзер|краска для|цоколь|стенов\S* панел|фасад для посудомо|fable, afina|селфи|^особенности:/i;
+Object.keys(storeCatalogs).forEach(sk => Object.keys(storeCatalogs[sk]).forEach(st => {
+  storeCatalogs[sk][st] = (storeCatalogs[sk][st] || []).filter(p => p && p.name && !NON_FURNITURE_RE.test(p.name.trim()));
+}));
 
 const ruToEnFurnitureType = [
   ['диван-кровать', 'sofa bed'], ['кресло-качалка', 'rocking chair'], ['кресло-качалк', 'rocking chair'],
