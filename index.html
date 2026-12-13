@@ -9,6 +9,7 @@
 <meta name="description" content="Room Factory (Рум Фэктори) — дизайн интерьера онлайн по фото. Загрузите фото комнаты, ИИ создаст дизайн в выбранном стиле примерно за 1 минуту бесплатно: скандинавский, минимализм, лофт, классика, с подбором мебели и ссылками на магазины.">
 <meta name="keywords" content="дизайн интерьера, дизайн интерьера онлайн, дизайн комнаты онлайн бесплатно, ИИ дизайн интерьера, нейросеть дизайн квартиры, дизайн интерьера по фото, подбор мебели, рум фэктори, рум фектори, рум фекторы, рум фактори, рум фэкторы, румфэктори, румфектори, румфактори, румфекторы, румфктори, румфктроы, ромфактори, roomfactory, room-factory, room factory, room factori, room factorie, room facktory, room fektory, room factry, room facory, room fatory, rooom factory, rom factory, roomfactori, roomfactry, roomfacktory, rum factory, roomfactory ru, room-factory ru, ai interior design, ai room design, interior design online, interior design by photo">
 <link rel="canonical" href="https://room-factory.ru/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Room Factory: текстовая версия для ИИ-ассистентов">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="icon" href="/favicon.ico">
@@ -51,11 +52,7 @@
       "operatingSystem": "Any (Web)",
       "inLanguage": "ru-RU",
       "image": "https://room-factory.ru/images/og-preview.jpg",
-      "offers": {
-        "@type": "Offer",
-        "priceCurrency": "RUB",
-        "price": "0"
-      }
+      "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "RUB", "url": "https://room-factory.ru/tariffs.html"}, {"@type": "Offer", "name": "Start", "price": "299", "priceCurrency": "RUB", "url": "https://room-factory.ru/tariffs.html"}, {"@type": "Offer", "name": "Plus", "price": "499", "priceCurrency": "RUB", "url": "https://room-factory.ru/tariffs.html"}, {"@type": "Offer", "name": "Pro", "price": "999", "priceCurrency": "RUB", "url": "https://room-factory.ru/tariffs.html"}]
     },
     {
       "@type": "FAQPage",
@@ -337,6 +334,7 @@ input[type=range] { width: 100%; accent-color: #b48c5a; margin: 12px 0 6px; curs
 .budget-range-input::-moz-range-track { background: transparent; }
 .budget-range-input::-webkit-slider-thumb { -webkit-appearance: none; width: 36px; height: 36px; border-radius: 50%; background: #fff; border: none; box-shadow: 0 4px 16px rgba(32,24,12,.3); cursor: pointer; margin-top: 2px; }
 .budget-range-input::-moz-range-thumb { width: 36px; height: 36px; border-radius: 50%; background: #fff; border: none; box-shadow: 0 4px 16px rgba(32,24,12,.3); cursor: pointer; }
+.budget-scale { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: .5px; color: #8a7a66; margin-top: 14px; }
 .budget-range-text { text-align: center; font-family: 'Unbounded', sans-serif; font-size: 18px; color: #b48c5a; margin-top: 22px; letter-spacing: .2px; }
 
 .comment-input { width: 100%; background: #faf7f2; border: 1px solid rgba(42,34,24,0.12); padding: 14px; color: #1a1208; font-family: 'Inter', sans-serif; font-size: 13px; resize: vertical; min-height: 80px; transition: border-color 0.2s; border-radius: 0; }
@@ -1178,20 +1176,21 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
               <div class="budget-inputs">
                 <label class="budget-input-field">
                   <span data-i18n="budget.from">от</span>
-                  <input type="number" id="budgetMinInput" value="800000" min="1000" max="1500000" step="1000" inputmode="numeric">
+                  <input type="number" id="budgetMinInput" value="60000" min="1000" max="1000000" step="1000" inputmode="numeric">
                 </label>
                 <span class="budget-input-sep">—</span>
                 <label class="budget-input-field">
                   <span data-i18n="budget.to">до</span>
-                  <input type="number" id="budgetMaxInput" value="1200000" min="1000" max="1500000" step="1000" inputmode="numeric">
+                  <input type="number" id="budgetMaxInput" value="100000" min="1000" max="1000000" step="1000" inputmode="numeric">
                 </label>
                 <span class="budget-input-currency">₽</span>
               </div>
               <div class="budget-range-wrap">
                 <div class="budget-range-track"></div>
-                <input type="range" id="budgetSlider" class="budget-range-input" min="1000" max="1500000" value="1000000" step="1000">
+                <input type="range" id="budgetSlider" class="budget-range-input" min="0" max="14" value="7" step="1">
               </div>
-              <div class="budget-range-text" id="budgetRangeText">500 000 — 1 500 000 ₽</div>
+              <div class="budget-scale"><span>1 тыс.</span><span>100 тыс.</span><span>1 млн</span></div>
+              <div class="budget-range-text" id="budgetRangeText">60 000 — 100 000 ₽</div>
             </div>
           </div>
 
@@ -1315,6 +1314,7 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
     <div class="footer-bottom-row">
       <span class="footer-text" data-i18n="footer.text">© 2026 Room Factory</span>
       <div class="footer-legal">
+        <a href="/ai.html">О сервисе кратко</a>
         <a href="javascript:void(0)" onclick="openModal('faqModal')" data-i18n="sidebar.faq">Вопросы</a>
         <a href="javascript:void(0)" onclick="openModal('aboutModal')" data-i18n="sidebar.about">О проекте</a>
         <a href="/tariffs.html" data-i18n="footer.tariffsLink">Тарифы</a>
@@ -3321,19 +3321,19 @@ function formatBudgetNum(n) { return Math.round(n).toLocaleString('ru-RU').repla
 function updateBudgetText(lo, hi) {
   document.getElementById('budgetRangeText').textContent = formatBudgetNum(lo) + ' — ' + formatBudgetNum(hi) + ' ₽';
 }
+// Шкала бюджета: от 1 000 ₽ до 1 000 000 ₽ «круглыми» шагами, посередине — 100 000 ₽.
+const BUDGET_STEPS = [1000, 5000, 10000, 20000, 30000, 50000, 75000, 100000, 150000, 200000, 300000, 400000, 500000, 700000, 1000000];
 function updateBudgetSliderPos(lo, hi) {
   const slider = document.getElementById('budgetSlider');
-  slider.value = Math.round((lo + hi) / 2);
+  let best = 0;
+  BUDGET_STEPS.forEach((v, i) => { if (Math.abs(v - hi) < Math.abs(BUDGET_STEPS[best] - hi)) best = i; });
+  slider.value = best;
 }
-// Слайдер двигает весь диапазон целиком (сохраняя его ширину), точные от/до задаются полями выше.
+// Слайдер задаёт верхнюю границу бюджета («до»), нижняя — 60% от неё. Точные от/до можно ввести в поля выше.
 function syncBudgetFromSlider() {
-  const rangeMin = 1000, rangeMax = 1500000;
-  const prevLo = sel.budgetMin, prevHi = sel.budgetMax;
-  const width = prevHi - prevLo;
-  const halfW = width / 2;
-  const center = Math.min(Math.max(parseInt(document.getElementById('budgetSlider').value, 10), rangeMin + halfW), rangeMax - halfW);
-  const lo = Math.round(center - halfW);
-  const hi = Math.round(center + halfW);
+  const idx = Math.min(Math.max(parseInt(document.getElementById('budgetSlider').value, 10) || 0, 0), BUDGET_STEPS.length - 1);
+  const hi = BUDGET_STEPS[idx];
+  const lo = Math.max(1000, Math.round(hi * 0.6 / 1000) * 1000);
   document.getElementById('budgetMinInput').value = lo;
   document.getElementById('budgetMaxInput').value = hi;
   updateBudgetText(lo, hi);
@@ -3343,7 +3343,7 @@ function syncBudgetFromSlider() {
 function syncBudgetFromInputs() {
   const minInput = document.getElementById('budgetMinInput');
   const maxInput = document.getElementById('budgetMaxInput');
-  const rangeMin = 1000, rangeMax = 1500000;
+  const rangeMin = 1000, rangeMax = 1000000;
   let lo = parseInt(minInput.value, 10);
   let hi = parseInt(maxInput.value, 10);
   if (isNaN(lo)) lo = rangeMin;
@@ -3445,7 +3445,7 @@ document.getElementById('apartmentFileInput').addEventListener('change', e => {
   }
   list.textContent = t('apartment.filesChosen') + ' ' + apartmentFiles.length;
 });
-let sel = { style:'scandinavian interior design, natural wood furniture, simple minimalist shapes, cozy textures', styleKey:'scandinavian', styleLabel:'Скандинавский', room:'living room', roomLabel:'Гостиная', color:'warm neutral palette: beige, cream, taupe and soft white tones together', budgetMin:800000, budgetMax:1200000, storeKey:'', storeLabel:'', renovation:'full' };
+let sel = { style:'scandinavian interior design, natural wood furniture, simple minimalist shapes, cozy textures', styleKey:'scandinavian', styleLabel:'Скандинавский', room:'living room', roomLabel:'Гостиная', color:'warm neutral palette: beige, cream, taupe and soft white tones together', budgetMin:60000, budgetMax:100000, storeKey:'', storeLabel:'', renovation:'full' };
 
 function resolveCatalogItems(storeKey, styleKey) {
   if (!storeKey) return Object.keys(storeCatalogs).reduce((all, k) => all.concat(storeCatalogs[k][styleKey] || []), []);
@@ -6398,6 +6398,45 @@ function pickFurnitureHint(storeKey, styleKey, roomKey) {
 // недостающие типы (например, диван, если у фирмы только тумбы) добираем из других магазинов того же стиля.
 // Итоговая смета не должна превышать бюджет мебели, указанный пользователем.
 // Убираем самые дорогие второстепенные вещи (главный предмет комнаты — кровать, диван... — сохраняем).
+// Цвета мебели под выбранную цветовую гамму. Tier 0 — цвет из гаммы, 1 — цвет не указан, 2 — другой цвет.
+const paletteFurnitureColors = [
+  ['warm neutral', ['беж', 'бел', 'крем', 'молоч', 'слонов', 'песоч', 'капучино', 'кашемир', 'светл', 'натурал', 'дуб', 'сонома', 'ваниль', 'латте', 'сер']],
+  ['earthy', ['коричнев', 'терракот', 'олив', 'беж', 'крем', 'орех', 'дуб', 'горчич', 'карамел', 'шоколад', 'венге', 'натурал']],
+  ['monochrome', ['черн', 'чёрн', 'сер', 'бел', 'графит', 'антрацит']],
+  ['blue', ['син', 'голуб', 'сер', 'бел', 'индиго']],
+  ['pink', ['розов', 'бордов', 'пудр', 'крем', 'бел']],
+  ['green', ['зелен', 'зелён', 'олив', 'мят', 'шалфе', 'изумруд', 'крем', 'бел', 'беж']],
+  ['dark luxury', ['черн', 'чёрн', 'золот', 'бордов', 'графит', 'антрацит', 'темн', 'тёмн', 'венге']],
+  ['lavender', ['сирен', 'лаванд', 'лилов', 'фиолет', 'сер', 'бел']]
+];
+const ANY_COLOR_RE = /бел|беж|сер|черн|чёрн|коричнев|зелен|зелён|син|голуб|розов|желт|жёлт|красн|оранж|фиолет|сирен|бордов|терракот|олив|графит|антрацит|крем|молоч|венге|орех|золот|мят|бирюз/;
+function furnitureColorTier(p) {
+  const entry = paletteFurnitureColors.find(e => String(sel.color || '').includes(e[0]));
+  if (!entry) return 1;
+  const n = p.name.toLowerCase();
+  if (entry[1].some(k => n.includes(k))) return 0;
+  return ANY_COLOR_RE.test(n) ? 2 : 1;
+}
+// Выбор вещи: сначала лучший цветовой уровень, затем цена около «своей доли» бюджета
+// (середина диапазона бюджета минус уже потраченное, делённое на оставшиеся места), случайно среди близких.
+function chooseByBudgetAndColor(list, picked, maxCount) {
+  const bestTier = Math.min(...list.map(furnitureColorTier));
+  let pool = list.filter(x => furnitureColorTier(x) === bestTier);
+  const budgetMax = sel.budgetMax;
+  if (!budgetMax) return pool[Math.floor(Math.random() * pool.length)];
+  const budgetMid = ((sel.budgetMin || 0) + budgetMax) / 2;
+  const spent = picked.reduce((sum, x) => sum + parsePriceRub(x.price), 0);
+  const slotsLeft = Math.max(1, (maxCount || 6) - picked.length);
+  const target = Math.max(0, budgetMid - spent) / slotsLeft;
+  const remaining = budgetMax - spent;
+  let affordable = pool.filter(x => parsePriceRub(x.price) <= remaining);
+  if (!affordable.length) affordable = list.filter(x => parsePriceRub(x.price) <= remaining);
+  if (!affordable.length) return list.reduce((b, x) => parsePriceRub(x.price) < parsePriceRub(b.price) ? x : b, list[0]);
+  const band = affordable.filter(x => { const pr = parsePriceRub(x.price); return pr >= target * 0.5 && pr <= target * 1.5; });
+  if (band.length) return band[Math.floor(Math.random() * band.length)];
+  const closest = affordable.slice().sort((a, b) => Math.abs(parsePriceRub(a.price) - target) - Math.abs(parsePriceRub(b.price) - target)).slice(0, 3);
+  return closest[Math.floor(Math.random() * closest.length)];
+}
 function withinBudgetCap(items) {
   if (!sel.budgetMax) return items;
   const cap = sel.budgetMax * 0.6;
@@ -6433,7 +6472,7 @@ function pickFurnitureImages(storeKey, styleKey, roomKey, maxCount) {
       const cands = withinBudgetCap(roomFilteredItems(all, roomKey)).filter(p => p.img && isMust(p));
       if (cands.length) {
         const typeOf = p => { const nm = p.name.toLowerCase(); return Object.keys(furnitureTypeSearch).find(t => furnitureTypeSearch[t].some(k => nm.includes(k))); };
-        const must = cands[Math.floor(Math.random() * cands.length)];
+        const must = chooseByBudgetAndColor(cands, items.filter(p => !isMust(p)), maxCount || 6);
         items = [must].concat(items.filter(p => !typeOf(must) || typeOf(p) !== typeOf(must))).slice(0, maxCount || 6);
         break;
       }
@@ -6523,6 +6562,7 @@ function pickFurnitureFromStore(storeKey, styleKey, roomKey, maxCount, opts) {
     if (okItems.length >= 4) items = okItems;
   }
   const shuffled = items.slice().sort(() => Math.random() - 0.5);
+  const colorTier = furnitureColorTier;
   // Главный предмет комнаты (кровать, диван, стол...) всегда берём из каталога первым, чтобы он был и на картинке, и в списке товаров.
   const mustHaveByRoom = { 'bedroom': ['кровать'], 'children room': ['кровать'], 'living room': ['диван'], 'kitchen': ['обеденн', 'стол'], 'home office': ['стол'], 'hallway': ['шкаф', 'банкетк', 'вешалк'] };
   const mustKeys = mustHaveByRoom[roomKey] || [];
@@ -6543,17 +6583,13 @@ function pickFurnitureFromStore(storeKey, styleKey, roomKey, maxCount, opts) {
     const nameLower = p.name.toLowerCase();
     const type = Object.keys(furnitureTypeSearch).find(t => furnitureTypeSearch[t].some(k => nameLower.includes(k)));
     if (type && usedTypes.has(type)) continue;
-    // Среди вещей того же типа предпочитаем ту, что укладывается в остаток бюджета (а не случайную).
+    // Среди вещей того же типа: 1) цвет из выбранной гаммы, 2) цена ближе к «своей доле» бюджета, 3) случайно среди подходящих.
     let candidate = p;
-    if (type && budgetMax) {
+    if (type) {
       const sameType = shuffled.filter(x => x.img && !picked.some(y => y.img === x.img)
         && Object.keys(furnitureTypeSearch).find(t2 => furnitureTypeSearch[t2].some(k => x.name.toLowerCase().includes(k))) === type);
       if (sameType.length > 1) {
-        const spent = picked.reduce((s, x) => s + parsePriceRub(x.price), 0);
-        const remaining = budgetMax - spent;
-        const affordable = sameType.filter(x => parsePriceRub(x.price) <= Math.max(remaining, 0));
-        const pool = affordable.length ? affordable : sameType;
-        candidate = pool.reduce((best, x) => parsePriceRub(x.price) < parsePriceRub(best.price) ? x : best, pool[0]);
+        candidate = chooseByBudgetAndColor(sameType, picked, maxCount);
       }
     }
     if (type) usedTypes.add(type);
