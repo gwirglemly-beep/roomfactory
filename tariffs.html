@@ -64,6 +64,11 @@ footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
   <h1>Тарифы</h1>
   <p class="lead">Загрузите фото комнаты, выберите стиль и получите готовый дизайн-проект с подбором мебели и сметой покупки. Начните бесплатно, подписка нужна, если генераций не хватает.</p>
 
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px">
+    <input id="promoInput" type="text" maxlength="40" placeholder="Промокод" aria-label="Промокод" autocomplete="off" style="padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:16px;color:var(--ink);width:220px">
+    <button type="button" class="btn" style="margin-top:0;border:none;cursor:pointer" onclick="applyPromo()">Применить</button>
+    <span id="promoMsg" role="status" style="font-size:14px;color:var(--muted)"></span>
+  </div>
   <div class="grid">
     <div class="card">
       <div class="tag">Для знакомства</div>
@@ -182,6 +187,36 @@ const AUTH_BASE = 'https://gwirglemly-beep-roomfactory-gigachat-1591.twc1.net';
 function getAuthToken() {
   try { return localStorage.getItem('rf_token') || null; } catch (e) { return null; }
 }
+function showPrices(percent) {
+  document.querySelectorAll('.price b').forEach(b => {
+    if (!b.dataset.base) b.dataset.base = parseInt(b.textContent, 10);
+    const base = Number(b.dataset.base);
+    b.textContent = (base ? Math.round(base * (100 - percent) / 100) : 0) + ' ₽';
+  });
+}
+async function applyPromo() {
+  const msg = document.getElementById('promoMsg');
+  const promo = document.getElementById('promoInput').value.trim();
+  showPrices(0);
+  msg.textContent = '';
+  if (!promo) return;
+  try {
+    const resp = await fetch(AUTH_BASE + '/payments/promo', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ promo })
+    });
+    if (!resp.ok) { msg.textContent = resp.status === 404 ? 'Такого промокода нет.' : 'Не получилось проверить, попробуйте позже.'; return; }
+    const { percent } = await resp.json();
+    showPrices(percent);
+    msg.textContent = 'Промокод применён: скидка ' + percent + '% на этот платёж.';
+  } catch (e) {
+    msg.textContent = 'Не получилось проверить, попробуйте позже.';
+  }
+}
+document.getElementById('promoInput').addEventListener('input', () => { showPrices(0); document.getElementById('promoMsg').textContent = ''; });
+document.getElementById('promoInput').addEventListener('keydown', e => { if (e.key === 'Enter') applyPromo(); });
+
 async function startCheckout(plan, btn) {
   const msg = document.getElementById('checkoutMsg');
   msg.textContent = '';
@@ -197,9 +232,10 @@ async function startCheckout(plan, btn) {
     const resp = await fetch(AUTH_BASE + '/payments/create', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
-      body: JSON.stringify({ plan })
+      body: JSON.stringify({ plan, promo: document.getElementById('promoInput').value.trim() })
     });
     const data = await resp.json();
+    if (data.error === 'invalid_promo') { msg.textContent = 'Такого промокода нет. Исправьте его или очистите поле.'; btn.disabled = false; btn.textContent = originalText; return; }
     if (!resp.ok || !data.confirmationUrl) throw new Error('no confirmation url');
     window.location.href = data.confirmationUrl;
   } catch (e) {
