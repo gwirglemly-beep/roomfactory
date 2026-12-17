@@ -3448,10 +3448,27 @@ document.getElementById('apartmentFileInput').addEventListener('change', e => {
 let sel = { style:'scandinavian interior design, natural wood furniture, simple minimalist shapes, cozy textures', styleKey:'scandinavian', styleLabel:'Скандинавский', room:'living room', roomLabel:'Гостиная', color:'warm neutral palette: beige, cream, taupe and soft white tones together', budgetMin:60000, budgetMax:100000, storeKey:'', storeLabel:'', renovation:'full' };
 
 function resolveCatalogItems(storeKey, styleKey) {
-  if (!storeKey) return Object.keys(storeCatalogs).reduce((all, k) => all.concat(storeCatalogs[k][styleKey] || []), []);
-  const store = storeCatalogs[storeKey];
-  if (!store) return [];
-  return store[styleKey] || [];
+  const keys = storeKey ? [storeKey] : Object.keys(storeCatalogs);
+  let own = keys.reduce((all, k) => all.concat((storeCatalogs[k] || {})[styleKey] || []), []);
+  // Не подходящие стилю по названию убираем, если после этого остаётся достаточно.
+  const fit = own.filter(p => styleAffinity(p, styleKey) > -2);
+  if (fit.length >= 12) own = fit;
+  if (own.length >= 150) return own;
+  // В стиле мало товаров (японди, бохо, лофт, классика) — добираем самые подходящие по названию из остальных стилей.
+  const seen = new Set(own.map(p => p.img));
+  const extra = [];
+  keys.forEach(sk => Object.keys(storeCatalogs[sk] || {}).forEach(st => {
+    if (st === styleKey) return;
+    (storeCatalogs[sk][st] || []).forEach(p => { if (!seen.has(p.img) && styleAffinity(p, styleKey) >= 2) { seen.add(p.img); extra.push(p); } });
+  }));
+  // Всё ещё мало — берём и менее явно подходящие (одно совпадение по стилю), чтобы мебель не повторялась.
+  if (own.length + extra.length < 150) {
+    keys.forEach(sk => Object.keys(storeCatalogs[sk] || {}).forEach(st => {
+      if (st === styleKey) return;
+      (storeCatalogs[sk][st] || []).forEach(p => { if (!seen.has(p.img) && styleAffinity(p, styleKey) === 1) { seen.add(p.img); extra.push(p); } });
+    }));
+  }
+  return own.concat(extra);
 }
 // Из какого магазина товар (для подписи «Мебель из каталога …»).
 let catalogItemStore = null;
@@ -6432,6 +6449,9 @@ function chooseByBudgetAndColor(list, picked, maxCount) {
   let affordable = pool.filter(x => parsePriceRub(x.price) <= remaining);
   if (!affordable.length) affordable = list.filter(x => parsePriceRub(x.price) <= remaining);
   if (!affordable.length) return list.reduce((b, x) => parsePriceRub(x.price) < parsePriceRub(b.price) ? x : b, list[0]);
+  const recent = recentItemSet();
+  const fresh = affordable.filter(x => !recent.has(x.img));
+  if (fresh.length) affordable = fresh;
   const band = affordable.filter(x => { const pr = parsePriceRub(x.price); return pr >= target * 0.5 && pr <= target * 1.5; });
   if (band.length) return band[Math.floor(Math.random() * band.length)];
   const closest = affordable.slice().sort((a, b) => Math.abs(parsePriceRub(a.price) - target) - Math.abs(parsePriceRub(b.price) - target)).slice(0, 3);
@@ -6458,6 +6478,35 @@ function fitFurnitureToBudget(items, roomKey) {
   }
   return res;
 }
+// Если смета ниже «от» в бюджете — меняем вещи на более дорогие того же типа (не выходя за «до»).
+function raiseToBudgetMin(items, storeKey, styleKey, roomKey) {
+  const lo = sel.budgetMin, hi = sel.budgetMax;
+  if (!lo || !hi || !items.length) return items;
+  const res = items.slice();
+  const total = () => res.reduce((s, p) => s + parsePriceRub(p.price), 0);
+  if (total() >= lo) return res;
+  const mid = (lo + hi) / 2;
+  const recent = recentItemSet();
+  const pool = withinBudgetCap(roomFilteredItems(resolveCatalogItems(storeKey, styleKey), roomKey)).filter(p => p.img && !recent.has(p.img));
+  for (let pass = 0; pass < 8 && total() < lo; pass++) {
+    let best = null;
+    const tot = total();
+    res.forEach((p, i) => {
+      const t = furnTypeOf(p); if (!t) return;
+      const cur = parsePriceRub(p.price);
+      pool.forEach(q => {
+        if (furnTypeOf(q) !== t || res.some(x => x.img === q.img) || furnitureColorTier(q) > furnitureColorTier(p)) return;
+        const pr = parsePriceRub(q.price);
+        if (pr <= cur || tot - cur + pr > hi) return;
+        const score = Math.abs(tot - cur + pr - mid);
+        if (!best || score < best.score) best = { i, q, score };
+      });
+    });
+    if (!best) break;
+    res[best.i] = best.q;
+  }
+  return res;
+}
 function pickFurnitureImages(storeKey, styleKey, roomKey, maxCount) {
   let items = pickFurnitureImagesRaw(storeKey, styleKey, roomKey, maxCount);
   // Главный предмет комнаты (кровать в спальне, диван в гостиной...) обязателен. Если в этом стиле его нет —
@@ -6478,7 +6527,7 @@ function pickFurnitureImages(storeKey, styleKey, roomKey, maxCount) {
       }
     }
   }
-  return fitFurnitureToBudget(items, roomKey);
+  return raiseToBudgetMin(fitFurnitureToBudget(items, roomKey), storeKey, styleKey, roomKey);
 }
 function pickFurnitureImagesRaw(storeKey, styleKey, roomKey, maxCount) {
   maxCount = maxCount || 6;
@@ -6487,7 +6536,8 @@ function pickFurnitureImagesRaw(storeKey, styleKey, roomKey, maxCount) {
   const anyStyleItems = (keys, limit) => {
     let all = [];
     keys.forEach(sk => { const store = storeCatalogs[sk] || {}; Object.keys(store).forEach(k => { all = all.concat(withinBudgetCap(roomFilteredItems(store[k], roomKey))); }); });
-    all.sort(() => Math.random() - 0.5);
+    const recentA = recentItemSet();
+    all = all.map(p => ({ p, k: Math.random() - (recentA.has(p.img) ? 1.5 : 0) })).sort((a, b) => b.k - a.k).map(x => x.p);
     const res = [], seenTypes = new Set();
     for (const p of all) {
       if (!p.img || res.some(x => x.img === p.img || x.name === p.name)) continue;
@@ -6545,6 +6595,9 @@ function pickFurnitureFromStore(storeKey, styleKey, roomKey, maxCount, opts) {
   items = roomFilteredItems(items, roomKey);
   // Одна вещь не может съедать больше 60% бюджета мебели — иначе смета вылетает за бюджет (кровать 170 000 ₽ при бюджете 100 000 ₽).
   items = withinBudgetCap(items);
+  // Комментарий: убираем предметы, которые пользователь просил не добавлять (если что-то остаётся).
+  const prefs = commentPrefs(opts.comment !== undefined ? opts.comment : (document.getElementById('comment') || {}).value);
+  if (prefs.excluded.size) { const kept = items.filter(p => !prefs.excluded.has(furnTypeOf(p))); if (kept.length >= 4) items = kept; }
   // Не берём товары, в названии которых указан цвет вне выбранной гаммы (если после этого остаётся хотя бы 4 товара).
   const paletteForbidden = [
     ['monochrome', ['зелен', 'зелён', 'красн', 'розов', 'желт', 'жёлт', 'оранж', 'фиолет', 'син', 'голуб', 'бирюз', 'беж', 'коричнев', 'терракот', 'оливк', 'бордов', 'сирен', 'лаванд', 'золот', 'латун', 'орех', 'дуб']],
@@ -6561,7 +6614,10 @@ function pickFurnitureFromStore(storeKey, styleKey, roomKey, maxCount, opts) {
     const okItems = items.filter(p => !forbiddenEntry[1].some(k => p.name.toLowerCase().includes(k)));
     if (okItems.length >= 4) items = okItems;
   }
-  const shuffled = items.slice().sort(() => Math.random() - 0.5);
+  // Порядок: случайный, но товары, подходящие стилю, и предметы из комментария — раньше остальных.
+  const recent = recentItemSet();
+  const shuffled = items.map(p => ({ p, k: Math.random() + styleAffinity(p, styleKey) * 0.3 + (prefs.wanted.has(furnTypeOf(p)) ? 2 : 0) - (recent.has(p.img) ? 1.5 : 0) }))
+    .sort((a, b) => b.k - a.k).map(x => x.p);
   const colorTier = furnitureColorTier;
   // Главный предмет комнаты (кровать, диван, стол...) всегда берём из каталога первым, чтобы он был и на картинке, и в списке товаров.
   const mustHaveByRoom = { 'bedroom': ['кровать'], 'children room': ['кровать'], 'living room': ['диван'], 'kitchen': ['обеденн', 'стол'], 'home office': ['стол'], 'hallway': ['шкаф', 'банкетк', 'вешалк'] };
@@ -6604,7 +6660,8 @@ function pickFurnitureFromStore(storeKey, styleKey, roomKey, maxCount, opts) {
       Object.keys(storeAll).forEach(k => { if (k !== styleKey) extra = extra.concat(withinBudgetCap(roomFilteredItems(storeAll[k], roomKey))); });
     });
     if (forbiddenEntry) extra = extra.filter(p => !forbiddenEntry[1].some(k => p.name.toLowerCase().includes(k)));
-    extra.sort(() => Math.random() - 0.5);
+    const recentX = recentItemSet();
+    extra = extra.map(p => ({ p, k: Math.random() - (recentX.has(p.img) ? 1.5 : 0) })).sort((a, b) => b.k - a.k).map(x => x.p);
     for (const p of extra) {
       if (!p.img || picked.some(x => x.img === p.img || x.name === p.name)) continue;
       const nameLower = p.name.toLowerCase();
@@ -6649,6 +6706,99 @@ function renderKnownFurniture(items) {
   ).join('') + '<div class="hoff-products-total" id="furnitureTotal"><span>' + t('furnitureTotalLabel') + '</span><strong></strong></div>';
   refreshFurnitureTotal();
   return true;
+}
+// ---- Богатое описание стилей, декор по стилю и комнате, учёт комментария ----
+const STYLE_DIRECTIONS = {
+  scandinavian: 'Scandinavian (hygge) interior: bright airy room, white or soft warm-white walls, light natural wood (oak, birch, ash), cozy layered textiles (wool throw, linen curtains, boucle cushions), soft diffused daylight, calm neutral palette with one gentle accent, uncluttered but warm.',
+  minimalism: 'Minimalist interior: clean straight lines, very few objects, uncluttered surfaces, neutral monochrome palette (white, grey, black accents), smooth matte surfaces, lots of free floor and wall space, one or two quiet accents.',
+  loft: 'Loft interior: industrial character, brick or concrete-look walls, black metal accents, dark wood, leather, big-window light, high contrast, raw textures balanced with a few cozy textiles.',
+  classic: 'Classic interior: symmetry, elegant wall moldings or panels, rich noble materials, refined upholstered or carved furniture, warm gold accents, full curtains, luxurious but tasteful.',
+  japandi: 'Japandi interior: Japanese calm meets Scandinavian warmth, low furniture, natural materials (light and dark wood, rattan, linen, ceramics), muted earthy palette (beige, sand, warm grey, soft black), zen simplicity, organic shapes.',
+  boho: 'Boho interior: relaxed eclectic mood, rattan and wicker, macrame, layered textiles, many plants, warm earthy and terracotta tones, handmade ceramics, patterned cushions, cozy gathered corners.'
+};
+const STYLE_DECOR = {
+  scandinavian: 'a leafy plant in a pot, a ceramic vase with fresh flowers or dried grasses, framed line-art posters, a wool throw and boucle cushions, a simple table or floor lamp with warm light, a few books and a candle',
+  minimalism: 'one large sculptural plant, one monochrome abstract art print, a single ceramic vase, one slim floor or table lamp, a neat stack of books',
+  loft: 'large abstract or black-and-white framed art, a metal floor lamp or pendant with bare bulbs, plants in dark pots, leather and linen cushions, a vintage clock',
+  classic: 'framed paintings, flowers in a porcelain or crystal vase, table lamps with fabric shades, tied-back curtains, decorative cushions, candles',
+  japandi: 'an ikebana-style branch in a ceramic vase, a leafy plant or bonsai, a paper-shade lamp, linen textiles, ceramic bowls, one calm landscape print',
+  boho: 'lots of plants (monstera, pampas grass), a macrame wall hanging, woven baskets, patterned cushions, string lights or a rattan pendant lamp, framed botanical prints'
+};
+const ROOM_DECOR = {
+  'living room': 'living-room details: wall art above the sofa, cushions and a throw on the sofa, flowers or a bowl on the coffee table, curtains',
+  'bedroom': 'bedroom details: layered bedding with cushions and a throw, wall art above the bed, soft curtains, a warm bedside lamp glow',
+  'kitchen': 'kitchen details: fresh herbs, a fruit bowl, a cutting board and neat dishes, fresh flowers on the table, a pendant light over the table',
+  'children room': 'children-room details: neatly arranged toys and books, soft cushions, cheerful wall art, a night light',
+  'home office': 'office details: a desk lamp, a plant, books, a framed print, a tidy organizer',
+  'hallway': 'hallway details: a plant, a framed print, a runner or mat, a tidy shoe/umbrella corner',
+  'bathroom': 'bathroom details: folded towels, a plant, soap dispenser and candles, a framed print'
+};
+function styleDirectionFor(styleKey, fallback) {
+  const base = STYLE_DIRECTIONS[styleKey] || fallback || '';
+  const decor = STYLE_DECOR[styleKey];
+  return base + (decor ? ' Finishing decor in this style: ' + decor + '.' : '');
+}
+// Сходство товара со стилем по словам в названии: >0 подходит, <0 не подходит.
+const STYLE_WORDS = {
+  scandinavian: { pos: ['дерев', 'дуб', 'бук', 'ясен', 'сосн', 'берез', 'бел', 'беж', 'светл', 'велюр', 'букле', 'шерст', 'лён', 'лен', 'скандин'], neg: ['глянц', 'хром', 'капитоне', 'золот', 'резн', 'лофт'] },
+  minimalism: { pos: ['бел', 'сер', 'черн', 'чёрн', 'графит', 'глянц', 'стекл', 'металл', 'хром', 'компакт', 'лаконич', 'минимал'], neg: ['резн', 'капитоне', 'ротанг', 'плетен', 'классик'] },
+  loft: { pos: ['лофт', 'металл', 'черн', 'чёрн', 'графит', 'кожа', 'экокож', 'бетон', 'темн', 'тёмн', 'индустр', 'массив', 'орех', 'венге'], neg: ['розов', 'пастел', 'капитоне', 'классик'] },
+  classic: { pos: ['классик', 'резн', 'капитоне', 'золот', 'патин', 'массив', 'орех', 'бордов', 'изумруд', 'каретн', 'балясин', 'велюр'], neg: ['лофт', 'хром', 'минимал', 'глянц'] },
+  japandi: { pos: ['дерев', 'дуб', 'ясен', 'орех', 'бамбук', 'ротанг', 'плетен', 'лён', 'лен', 'низк', 'беж', 'натур', 'бук', 'коричнев'], neg: ['глянц', 'золот', 'хром', 'капитоне', 'розов'] },
+  boho: { pos: ['ротанг', 'плетен', 'бамбук', 'макраме', 'джут', 'терракот', 'зелен', 'горчич', 'этно', 'бохо', 'лён', 'лен', 'вязан', 'цветн'], neg: ['хром', 'глянц', 'металл', 'черн', 'чёрн'] }
+};
+// Товары из последних генераций пользователя — чтобы не повторять одно и то же.
+const RECENT_KEY = 'rf_recent_items';
+function recentItemSet() { try { return new Set(JSON.parse(localStorage.getItem(RECENT_KEY) || '[]')); } catch (e) { return new Set(); } }
+function rememberRecentItems(items) {
+  try {
+    const list = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]').filter(x => !(items || []).some(p => p.img === x));
+    localStorage.setItem(RECENT_KEY, JSON.stringify((items || []).map(p => p.img).concat(list).slice(0, 60)));
+  } catch (e) {}
+}
+function styleAffinity(p, styleKey) {
+  const w = STYLE_WORDS[styleKey]; if (!w) return 0;
+  const n = p.name.toLowerCase();
+  return w.pos.filter(k => n.includes(k)).length - w.neg.filter(k => n.includes(k)).length;
+}
+function furnTypeOf(p) {
+  const nm = p.name.toLowerCase();
+  return Object.keys(furnitureTypeSearch).find(t => furnitureTypeSearch[t].some(k => nm.includes(k)));
+}
+// Что просит пользователь в комментарии: какие предметы обязательно, какие убрать.
+const COMMENT_TYPE_WORDS = {
+  'диван': ['диван'], 'кресло': ['кресл'], 'кровать': ['кроват'], 'стол': ['стол', 'рабоч', 'парт'],
+  'стул': ['стул'], 'шкаф': ['шкаф', 'гардероб'], 'полка': ['полк', 'стеллаж'], 'зеркало': ['зеркал'],
+  'ковёр': ['ковер', 'ковёр', 'ковр', 'коврик'], 'светильник': ['светильник', 'ламп', 'торшер', 'люстр'],
+  'тумба': ['тумб'], 'комод': ['комод'], 'пуф': ['пуф'], 'подушка': ['подушк']
+};
+function commentPrefs(comment) {
+  const c = String(comment || '').toLowerCase();
+  const wanted = new Set(), excluded = new Set();
+  Object.keys(COMMENT_TYPE_WORDS).forEach(type => {
+    COMMENT_TYPE_WORDS[type].forEach(k => {
+      let i = c.indexOf(k);
+      while (i !== -1) {
+        const before = c.slice(Math.max(0, i - 24), i);
+        if (/(без|убер\S*|не нужн\S*|не надо|не добавляй|не хочу|не ставь)\s+(\S+\s+)?$/.test(before)) excluded.add(type); else wanted.add(type);
+        i = c.indexOf(k, i + k.length);
+      }
+    });
+  });
+  excluded.forEach(t => wanted.delete(t));
+  return { wanted, excluded };
+}
+// «бюджет до 50 тысяч», «не дороже 80к» в комментарии переопределяет ползунок для этой генерации.
+function commentBudget(comment) {
+  const c = String(comment || '').toLowerCase();
+  if (!/бюджет|до\s*\d|не\s*(больше|дороже|более)|уложи|в пределах|дешев/.test(c)) return null;
+  const m = c.match(/(\d[\d\s]{0,9}\d|\d)\s*(тыс\S*|к(?![а-яё])|млн\S*|₽|руб\S*|р(?![а-яё]))/);
+  if (!m) return null;
+  let n = parseInt(m[1].replace(/\s/g, ''), 10);
+  const u = m[2];
+  if (/^тыс|^к$/.test(u)) n *= 1000; else if (/^млн/.test(u)) n *= 1000000;
+  if (!(n >= 1000 && n <= 1000000)) return null;
+  return { min: Math.max(1000, Math.round(n * 0.6 / 1000) * 1000), max: n };
 }
 const furnitureTypeSearch = {
   'диван': ['диван'],
@@ -7096,6 +7246,11 @@ document.getElementById('genBtn').addEventListener('click', async () => {
   const err = document.getElementById('errMsg');
   const btn = document.getElementById('genBtn');
   const comment = document.getElementById('comment').value.trim();
+  // Бюджет из комментария действует только на эту генерацию.
+  const savedBudget = { min: sel.budgetMin, max: sel.budgetMax };
+  const cBud = commentBudget(comment);
+  if (cBud) { sel.budgetMin = cBud.min; sel.budgetMax = cBud.max; }
+  const restoreBudget = () => { sel.budgetMin = savedBudget.min; sel.budgetMax = savedBudget.max; };
 
   if (!currentSession) {
     switchAuthTab('signup');
@@ -7157,15 +7312,19 @@ document.getElementById('genBtn').addEventListener('click', async () => {
       fd.append('budgetPrompt', budgetPromptFor(sel.budgetMin, sel.budgetMax));
       const hoffMax = Math.max(2, Math.min(6, 12 - apartmentFiles.length));
       selectedFurnitureItems = pickFurnitureImages(sel.storeKey, effectiveStyleKey, sel.room, hoffMax);
+      rememberRecentItems(selectedFurnitureItems);
+      restoreBudget();
       const referenceImageUrls = selectedFurnitureItems.map(p => p.img);
       if (referenceImageUrls.length) fd.append('referenceImageUrls', JSON.stringify(referenceImageUrls));
       if (referenceImageUrls.length) fd.append('referenceNames', JSON.stringify(selectedFurnitureItems.map(p => p.name)));
       res = await fetch(APARTMENT_URL, { method: 'POST', headers: genAuthHeaders(), body: fd });
     } else {
       selectedFurnitureItems = pickFurnitureImages(sel.storeKey, sel.styleKey, sel.room);
+      rememberRecentItems(selectedFurnitureItems);
       // Если есть товары-образцы, текстовую подсказку про «случайную» мебель не добавляем: мебель только с фото.
       const furnitureHint = selectedFurnitureItems.length ? '' : pickFurnitureHint(sel.storeKey, sel.styleKey, sel.room);
-      const prompt = [sel.style, furnitureHint, sel.room, sel.color, budgetPromptFor(sel.budgetMin, sel.budgetMax), comment, 'professional interior photography, high quality, photorealistic'].filter(Boolean).join(', ');
+      const prompt = [styleDirectionFor(sel.styleKey, sel.style), furnitureHint, sel.room, ROOM_DECOR[sel.room], sel.color, budgetPromptFor(sel.budgetMin, sel.budgetMax), comment, 'professional interior photography, high quality, photorealistic, a finished, beautifully styled and lived-in room'].filter(Boolean).join(', ');
+      restoreBudget();
       fd.append('prompt', prompt);
       fd.append('styleLabel', translations.ru['style.' + sel.styleKey] || sel.styleLabel);
       const referenceImageUrls = selectedFurnitureItems.map(p => p.img);
