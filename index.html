@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preload" href="fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="images/n7Y7EV6.webp" type="image/webp" fetchpriority="high">
 <title>Room Factory (Рум Фэктори) — ИИ дизайн интерьера по фото онлайн</title>
-<meta name="description" content="Room Factory (Рум Фэктори) — дизайн интерьера онлайн по фото. Загрузите фото комнаты, ИИ создаст дизайн в выбранном стиле примерно за 1 минуту бесплатно: скандинавский, минимализм, лофт, классика, с подбором мебели и ссылками на магазины.">
+<meta name="description" content="Room Factory: ИИ создаёт дизайн интерьера по фото комнаты примерно за 1 минуту. 1 генерация бесплатно, подбор мебели со ссылками на магазины.">
 <meta name="keywords" content="дизайн интерьера, дизайн интерьера онлайн, дизайн комнаты онлайн бесплатно, ИИ дизайн интерьера, нейросеть дизайн квартиры, дизайн интерьера по фото, подбор мебели, рум фэктори, рум фектори, рум фекторы, рум фактори, рум фэкторы, румфэктори, румфектори, румфактори, румфекторы, румфктори, румфктроы, ромфактори, roomfactory, room-factory, room factory, room factori, room factorie, room facktory, room fektory, room factry, room facory, room fatory, rooom factory, rom factory, roomfactori, roomfactry, roomfacktory, rum factory, roomfactory ru, room-factory ru, ai interior design, ai room design, interior design online, interior design by photo">
 <link rel="canonical" href="https://room-factory.ru/">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Room Factory: текстовая версия для ИИ-ассистентов">
@@ -19,7 +20,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Room Factory">
 <meta property="og:title" content="Room Factory — AI дизайн интерьера по фото">
-<meta property="og:description" content="Загрузите фото комнаты — ИИ создаст дизайн интерьера в выбранном стиле примерно за 1 минуту. Первая генерация — бесплатно.">
+<meta property="og:description" content="Room Factory: ИИ создаёт дизайн интерьера по фото комнаты примерно за 1 минуту. 1 генерация бесплатно, подбор мебели со ссылками на магазины.">
 <meta property="og:image" content="https://room-factory.ru/images/og-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="672">
@@ -28,31 +29,105 @@
 <meta property="og:locale" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Room Factory — AI дизайн интерьера по фото">
-<meta name="twitter:description" content="Загрузите фото комнаты — ИИ создаст дизайн интерьера в выбранном стиле примерно за 1 минуту. Первая генерация — бесплатно.">
+<meta name="twitter:description" content="Room Factory: ИИ создаёт дизайн интерьера по фото комнаты примерно за 1 минуту. 1 генерация бесплатно, подбор мебели со ссылками на магазины.">
 <meta name="twitter:image" content="https://room-factory.ru/images/og-preview.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://room-factory.ru/#org",
+      "name": "Room Factory",
+      "alternateName": "Рум Фэктори",
+      "url": "https://room-factory.ru/",
+      "logo": "https://room-factory.ru/android-chrome-512x512.png",
+      "image": "https://room-factory.ru/images/og-preview.jpg",
+      "email": "help@room-factory.ru",
+      "sameAs": [
+        "https://www.instagram.com/roomfactory.ru/",
+        "https://www.tiktok.com/@roomfactoryai",
+        "https://t.me/ROOMFACTORY_MANAGER"
+      ]
+    },
+    {
       "@type": "WebSite",
       "@id": "https://room-factory.ru/#website",
       "url": "https://room-factory.ru/",
       "name": "Room Factory",
-      "alternateName": ["Рум Фэктори", "Рум Фектори", "Рум Фекторы", "Рум Фактори", "Румфектори", "Румфэктори", "Румфактори", "Румфекторы", "Румфктори", "Румфктроы", "RoomFactory", "Room-Factory", "Room Factori", "Room Facktory", "Room Fektory", "Room Factry", "Room Facory", "Rum Factory", "Rom Factory", "Roomfactri", "Roomfacktory", "room-factory.ru"],
-      "inLanguage": "ru-RU"
+      "alternateName": [
+        "Рум Фэктори",
+        "Рум Фектори",
+        "Рум Фекторы",
+        "Рум Фактори",
+        "Румфектори",
+        "Румфэктори",
+        "Румфактори",
+        "Румфекторы",
+        "Румфктори",
+        "Румфктроы",
+        "RoomFactory",
+        "Room-Factory",
+        "Room Factori",
+        "Room Facktory",
+        "Room Fektory",
+        "Room Factry",
+        "Room Facory",
+        "Rum Factory",
+        "Rom Factory",
+        "Roomfactri",
+        "Roomfacktory",
+        "room-factory.ru"
+      ],
+      "inLanguage": "ru",
+      "publisher": {
+        "@id": "https://room-factory.ru/#org"
+      },
+      "image": "https://room-factory.ru/images/og-preview.jpg"
     },
     {
-      "@type": "WebApplication",
+      "@type": "SoftwareApplication",
       "@id": "https://room-factory.ru/#webapp",
       "name": "Room Factory",
       "url": "https://room-factory.ru/",
-      "description": "Загрузите фото комнаты — ИИ создаст дизайн интерьера в выбранном стиле примерно за 1 минуту. Первая генерация — бесплатно. Скандинавский, минимализм, лофт, классика — с подбором мебели.",
+      "description": "Room Factory: ИИ создаёт дизайн интерьера по фото комнаты примерно за 1 минуту. 1 генерация бесплатно, подбор мебели со ссылками на магазины.",
       "applicationCategory": "DesignApplication",
       "operatingSystem": "Any (Web)",
-      "inLanguage": "ru-RU",
+      "inLanguage": "ru",
       "image": "https://room-factory.ru/images/og-preview.jpg",
-      "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "RUB", "url": "https://room-factory.ru/tariffs.html"}, {"@type": "Offer", "name": "Start", "price": "299", "priceCurrency": "RUB", "url": "https://room-factory.ru/tariffs.html"}, {"@type": "Offer", "name": "Plus", "price": "499", "priceCurrency": "RUB", "url": "https://room-factory.ru/tariffs.html"}, {"@type": "Offer", "name": "Pro", "price": "999", "priceCurrency": "RUB", "url": "https://room-factory.ru/tariffs.html"}]
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Разовая генерация",
+          "price": "45",
+          "priceCurrency": "RUB",
+          "url": "https://room-factory.ru/tariffs.html"
+        },
+        {
+          "@type": "Offer",
+          "name": "Подписка Start, 10 генераций в месяц",
+          "price": "299",
+          "priceCurrency": "RUB",
+          "url": "https://room-factory.ru/tariffs.html"
+        },
+        {
+          "@type": "Offer",
+          "name": "Подписка Plus, 20 генераций в месяц",
+          "price": "499",
+          "priceCurrency": "RUB",
+          "url": "https://room-factory.ru/tariffs.html"
+        },
+        {
+          "@type": "Offer",
+          "name": "Подписка Pro, 50 генераций в месяц",
+          "price": "999",
+          "priceCurrency": "RUB",
+          "url": "https://room-factory.ru/tariffs.html"
+        }
+      ],
+      "publisher": {
+        "@id": "https://room-factory.ru/#org"
+      }
     },
     {
       "@type": "FAQPage",
@@ -79,7 +154,7 @@
           "name": "Какие стили интерьера доступны?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Скандинавский, минимализм, лофт, классика, japandi, бохо — и другие варианты на выбор."
+            "text": "Шесть стилей: скандинавский, минимализм, лофт, классика, Japandi и бохо."
           }
         },
         {
@@ -87,7 +162,7 @@
           "name": "ИИ сохраняет реальную планировку комнаты?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Да, генерация следует структуре вашей комнаты — расположению окон, дверей и пропорциям помещения."
+            "text": "Да, генерация следует структуре вашей комнаты — расположению окон, дверей и пропорциям помещения. Поэтому для перепланировки и чертежей сервис не подходит."
           }
         },
         {
@@ -138,7 +213,7 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 24px 48
 .nav-person-btn svg { width: 22px; height: 22px; display: block; }
 
 .auth-tabs { display: flex; gap: 8px; margin-bottom: 28px; }
-.auth-tab { flex: 1; background: #faf7f2; border: 1px solid rgba(42,34,24,0.12); padding: 12px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #8a7a66; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.15s; }
+.auth-tab { flex: 1; background: #faf7f2; border: 1px solid rgba(42,34,24,0.12); padding: 12px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #75664f; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.15s; }
 .auth-tab.active { border-color: #b48c5a; color: #b48c5a; background: rgba(180,140,90,0.08); }
 .auth-input { width: 100%; background: #faf7f2; border: 1px solid rgba(42,34,24,0.12); padding: 14px; color: #1a1208; font-family: 'Inter', sans-serif; font-size: 13px; margin-bottom: 14px; }
 .auth-input:focus { outline: none; border-color: #b48c5a; }
@@ -150,12 +225,12 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 24px 48
 .auth-msg.success { color: #5a8060; }
 .auth-link { display: block; text-align: right; margin: -10px 0 16px; }
 .auth-link.auth-back { text-align: center; margin: 16px 0 0; }
-a.auth-link, .auth-link a { color: #8a7a66; font-size: 12px; letter-spacing: 0.3px; text-decoration: none; cursor: pointer; font-family: 'Inter', sans-serif; transition: color 0.15s; }
+a.auth-link, .auth-link a { color: #75664f; font-size: 12px; letter-spacing: 0.3px; text-decoration: none; cursor: pointer; font-family: 'Inter', sans-serif; transition: color 0.15s; }
 a.auth-link:hover, .auth-link a:hover { color: #b48c5a; }
-.auth-hint { font-size: 12px; color: #8a7a66; margin-bottom: 16px; text-align: center; line-height: 1.6; }
+.auth-hint { font-size: 12px; color: #75664f; margin-bottom: 16px; text-align: center; line-height: 1.6; }
 .auth-consent { display: flex; align-items: flex-start; gap: 8px; margin: -6px 0 16px; cursor: pointer; user-select: none; }
 .auth-consent input { width: 15px; height: 15px; flex-shrink: 0; margin-top: 1px; accent-color: #b48c5a; cursor: pointer; }
-.auth-consent span { font-size: 11px; color: #8a7a66; line-height: 1.5; }
+.auth-consent span { font-size: 11px; color: #75664f; line-height: 1.5; }
 .auth-consent a { color: #b48c5a; text-decoration: underline; }
 @media (max-width: 480px) {
   nav { padding: 16px 12px; }
@@ -168,13 +243,13 @@ a.auth-link:hover, .auth-link a:hover { color: #b48c5a; }
 .sidebar-overlay.visible { display: block; }
 .sidebar { position: fixed; top: 0; right: -380px; width: 360px; height: 100vh; background: #faf7f2; z-index: 300; padding: 100px 48px 48px; transition: right 0.4s cubic-bezier(0.4,0,0.2,1); border-left: 1px solid rgba(42,34,24,0.1); overflow-y: auto; }
 .sidebar.open { right: 0; }
-.sidebar-close { position: absolute; top: 28px; right: 28px; background: none; border: none; color: #8a7a66; font-size: 24px; cursor: pointer; }
+.sidebar-close { position: absolute; top: 28px; right: 28px; background: none; border: none; color: #75664f; font-size: 24px; cursor: pointer; }
 .sidebar a { display: block; font-family: 'Unbounded', sans-serif; font-size: 20px; font-weight: 300; color: #1a1208; text-decoration: none; padding: 18px 0; border-bottom: 1px solid rgba(42,34,24,0.1); transition: color 0.2s; letter-spacing: 1px; }
 .sidebar a:hover { color: #b48c5a; }
 .sidebar a.sidebar-featured { font-weight: 700; color: #b48c5a; }
 .sidebar-btn { display: block; margin-top: 40px; background: #b48c5a; color: white !important; border-radius: 2px; padding: 16px 32px !important; text-align: center; font-size: 12px !important; letter-spacing: 3px; text-transform: uppercase; font-weight: 700 !important; border-bottom: none !important; }
 .sidebar-lang { display: flex; gap: 8px; margin-top: 24px; }
-.lang-btn { flex: 1; background: transparent; border: 1px solid rgba(42,34,24,0.2); color: #8a7a66; padding: 10px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.15s; }
+.lang-btn { flex: 1; background: transparent; border: 1px solid rgba(42,34,24,0.2); color: #75664f; padding: 10px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.15s; }
 .lang-btn:hover { border-color: #b48c5a; color: #b48c5a; }
 .lang-btn.active { border-color: #b48c5a; color: #b48c5a; background: rgba(180,140,90,0.08); }
 
@@ -225,8 +300,8 @@ a.auth-link:hover, .auth-link a:hover { color: #b48c5a; }
 .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 64px; }
 .section-eyebrow { font-size: 9px; letter-spacing: 5px; text-transform: uppercase; color: #b48c5a; margin-bottom: 16px; font-family: 'Inter', sans-serif; }
 .section-title { font-family: 'Unbounded', sans-serif; font-size: clamp(32px, 5vw, 64px); font-weight: 900; letter-spacing: -1px; line-height: 0.95; color: #1a1208; }
-.section-sub { font-size: 13px; color: #8a7a66; max-width: 280px; line-height: 1.7; text-align: right; }
-.examples-note { font-size: 13px; color: #8a7a66; margin: -40px 0 32px; }
+.section-sub { font-size: 13px; color: #75664f; max-width: 280px; line-height: 1.7; text-align: right; }
+.examples-note { font-size: 13px; color: #75664f; margin: -40px 0 32px; }
 .examples-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px 24px; }
 .example-card { position: relative; }
 .example-card-imgs { display: flex; flex-direction: column; gap: 2px; border-radius: 10px; overflow: hidden; }
@@ -238,7 +313,7 @@ a.auth-link:hover, .auth-link a:hover { color: #b48c5a; }
 .example-badge { display: inline-block; font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: #b48c5a; border: 1px solid #b48c5a; padding: 4px 10px; border-radius: 2px; font-family: 'Inter', sans-serif; }
 .example-caption { padding-top: 12px; display: flex; flex-direction: column; gap: 2px; }
 .example-room { font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 700; color: #1a1208; }
-.example-tag { font-size: 12px; color: #8a7a66; }
+.example-tag { font-size: 12px; color: #75664f; }
 
 .how { padding: 120px 48px; border-top: 1px solid rgba(42,34,24,0.1); background: #eee8df; }
 .steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 2px; margin-top: 80px; }
@@ -247,16 +322,16 @@ a.auth-link:hover, .auth-link a:hover { color: #b48c5a; }
 .step-number { font-family: 'Unbounded', sans-serif; font-size: 80px; font-weight: 900; color: rgba(42,34,24,0.05); position: absolute; top: 16px; right: 24px; line-height: 1; }
 .step-icon { font-size: 32px; margin-bottom: 24px; display: block; }
 .step-title { font-family: 'Unbounded', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 12px; color: #1a1208; }
-.step-desc { font-size: 13px; color: #8a7a66; line-height: 1.7; }
+.step-desc { font-size: 13px; color: #75664f; line-height: 1.7; }
 
 .generator { padding: 120px 48px; border-top: 1px solid rgba(42,34,24,0.1); background: #f5f2ed; }
 .gen-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); gap: 80px; align-items: start; }
 .gen-left { position: sticky; top: 120px; }
 .gen-title { font-family: 'Unbounded', sans-serif; font-size: clamp(28px, 4vw, 52px); font-weight: 900; line-height: 1; letter-spacing: -1px; margin-bottom: 24px; color: #1a1208; }
-.gen-sub { font-size: 14px; color: #8a7a66; line-height: 1.7; margin-bottom: 40px; }
+.gen-sub { font-size: 14px; color: #75664f; line-height: 1.7; margin-bottom: 40px; }
 .gen-stats { display: flex; flex-direction: column; gap: 0; }
 .gen-stat { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid rgba(42,34,24,0.1); }
-.gen-stat-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #8a7a66; }
+.gen-stat-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #75664f; }
 .gen-stat-val { font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 700; color: #b48c5a; }
 
 .gen-form { background: white; border: 1px solid rgba(42,34,24,0.1); padding: 48px; box-shadow: 0 4px 40px rgba(42,34,24,0.06); }
@@ -265,17 +340,17 @@ a.auth-link:hover, .auth-link a:hover { color: #b48c5a; }
 .upload-zone.has-image { border-color: #b48c5a; border-style: solid; padding: 0; overflow: hidden; }
 .upload-zone.has-image img { width: 100%; max-height: 280px; object-fit: cover; display: block; }
 .upload-icon { font-size: 32px; margin-bottom: 12px; display: block; opacity: 0.3; }
-.upload-text { font-size: 13px; color: #8a7a66; margin-bottom: 4px; }
-.upload-hint { font-size: 11px; color: #8a7a66; }
+.upload-text { font-size: 13px; color: #75664f; margin-bottom: 4px; }
+.upload-hint { font-size: 11px; color: #75664f; }
 .apartment-banner { background: rgba(180,140,90,0.1); border: 1px solid rgba(180,140,90,0.3); padding: 14px 16px; margin-bottom: 20px; }
 .apartment-banner p { font-size: 12px; color: #5a4d3d; line-height: 1.6; margin: 0 0 8px; }
 .apartment-banner a { color: #b48c5a; font-size: 11px; letter-spacing: 0.5px; text-decoration: none; cursor: pointer; }
 .apartment-banner a:hover { color: #8a6a3f; }
-.apartment-files-list { font-size: 11px; color: #8a7a66; margin-top: 8px; line-height: 1.6; }
+.apartment-files-list { font-size: 11px; color: #75664f; margin-top: 8px; line-height: 1.6; }
 #fileInput { display: none; }
 
 .form-section { margin-bottom: 32px; }
-.form-label-optional { color: #8a7a66; letter-spacing: 2px; }
+.form-label-optional { color: #75664f; letter-spacing: 2px; }
 .form-label { font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: #b48c5a; margin-bottom: 16px; display: block; font-family: 'Inter', sans-serif; }
 .form-divider { border: none; border-top: 1px solid rgba(42,34,24,0.1); margin: 32px 0; }
 .opts-grid { display: grid; gap: 6px; }
@@ -283,13 +358,13 @@ a.auth-link:hover, .auth-link a:hover { color: #b48c5a; }
 .opts-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
 .opts-4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
 @media (max-width: 480px) { .opts-3, .opts-4 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
-.opt-btn { background-color: #faf7f2; border: 1px solid rgba(42,34,24,0.12); padding: 10px 8px; font-size: 11px; color: #8a7a66; cursor: pointer; transition: all 0.15s; font-family: 'Inter', sans-serif; text-align: center; letter-spacing: 0.5px; overflow-wrap: break-word; hyphens: none; }
+.opt-btn { background-color: #faf7f2; border: 1px solid rgba(42,34,24,0.12); padding: 10px 8px; font-size: 11px; color: #75664f; cursor: pointer; transition: all 0.15s; font-family: 'Inter', sans-serif; text-align: center; letter-spacing: 0.5px; overflow-wrap: break-word; hyphens: none; }
 .opt-btn:hover { border-color: #b48c5a; color: #1a1208; }
 .reno-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px 14px; text-align: left; }
 .reno-icon { width: 26px; height: 26px; fill: none; stroke: #b48c5a; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 4px; opacity: 0.55; transition: opacity 0.15s; }
 .reno-btn.active .reno-icon { opacity: 1; }
 .reno-btn .reno-title { font-size: 13px; font-weight: 700; color: #2a2218; letter-spacing: 0.3px; }
-.reno-btn .reno-desc { font-size: 11px; line-height: 1.45; color: #8a7a66; letter-spacing: 0; }
+.reno-btn .reno-desc { font-size: 11px; line-height: 1.45; color: #75664f; letter-spacing: 0; }
 .reno-btn.active .reno-title { color: #b48c5a; }
 .opt-btn.active { border-color: #b48c5a; color: #b48c5a; background-color: rgba(180,140,90,0.08); }
 .style-row { display: flex; align-items: center; gap: 6px; }
@@ -315,18 +390,18 @@ a.auth-link:hover, .auth-link a:hover { color: #b48c5a; }
 .colors-row::-webkit-scrollbar { display: none; }
 .color-dot { width: 68px; height: 36px; border-radius: 6px; border: none; cursor: pointer; transition: all 0.15s; position: relative; flex-shrink: 0; padding: 0; box-shadow: 0 0 0 1px rgba(42,34,24,0.12), 0 2px 5px rgba(42,34,24,0.12); }
 .color-dot.active { box-shadow: 0 0 0 2px #b48c5a, 0 3px 8px rgba(180,140,90,0.35); transform: translateY(-3px); }
-.color-dot::after { content: attr(data-name); position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-size: 8px; color: #8a7a66; white-space: nowrap; font-family: 'Inter', sans-serif; }
+.color-dot::after { content: attr(data-name); position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-size: 8px; color: #75664f; white-space: nowrap; font-family: 'Inter', sans-serif; }
 
 .budget-wrap { padding-bottom: 8px; }
 input[type=range] { width: 100%; accent-color: #b48c5a; margin: 12px 0 6px; cursor: pointer; }
 .budget-inputs { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
 .budget-input-field { display: flex; align-items: center; gap: 8px; border: 1px solid rgba(42,34,24,0.15); border-radius: 6px; padding: 8px 10px; background: #faf7f2; }
-.budget-input-field span { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #8a7a66; }
+.budget-input-field span { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #75664f; }
 .budget-input-field input { width: 76px; border: none; background: transparent; font-family: 'Unbounded', sans-serif; font-size: 13px; color: #b48c5a; font-weight: 400; padding: 0; -moz-appearance: textfield; }
 .budget-input-field input::-webkit-outer-spin-button, .budget-input-field input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .budget-input-field input:focus { outline: none; }
 .budget-input-sep { color: #b48c5a; font-size: 13px; }
-.budget-input-currency { font-size: 12px; color: #8a7a66; }
+.budget-input-currency { font-size: 12px; color: #75664f; }
 .budget-range-wrap { position: relative; height: 40px; margin: 34px 0 8px; display: flex; align-items: center; }
 .budget-range-track { position: absolute; top: 50%; left: 0; right: 0; height: 6px; background: linear-gradient(to bottom, #595959, #b0b0b0); border-radius: 3px; transform: translateY(-50%); }
 .budget-range-input { position: absolute; top: 0; left: 0; width: 100%; height: 40px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; }
@@ -334,24 +409,24 @@ input[type=range] { width: 100%; accent-color: #b48c5a; margin: 12px 0 6px; curs
 .budget-range-input::-moz-range-track { background: transparent; }
 .budget-range-input::-webkit-slider-thumb { -webkit-appearance: none; width: 36px; height: 36px; border-radius: 50%; background: #fff; border: none; box-shadow: 0 4px 16px rgba(32,24,12,.3); cursor: pointer; margin-top: 2px; }
 .budget-range-input::-moz-range-thumb { width: 36px; height: 36px; border-radius: 50%; background: #fff; border: none; box-shadow: 0 4px 16px rgba(32,24,12,.3); cursor: pointer; }
-.budget-scale { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: .5px; color: #8a7a66; margin-top: 14px; }
+.budget-scale { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: .5px; color: #75664f; margin-top: 14px; }
 .budget-range-text { text-align: center; font-family: 'Unbounded', sans-serif; font-size: 18px; color: #b48c5a; margin-top: 22px; letter-spacing: .2px; }
 
 .comment-input { width: 100%; background: #faf7f2; border: 1px solid rgba(42,34,24,0.12); padding: 14px; color: #1a1208; font-family: 'Inter', sans-serif; font-size: 13px; resize: vertical; min-height: 80px; transition: border-color 0.2s; border-radius: 0; }
-.comment-input::placeholder { color: #8a7a66; }
+.comment-input::placeholder { color: #75664f; }
 .comment-input:focus { outline: none; border-color: #b48c5a; }
 .comment-wrap { position: relative; }
 .comment-wrap .comment-input { padding-right: 92px; }
-.attach-btn { position: absolute; right: 48px; bottom: 8px; width: 34px; height: 34px; border-radius: 50%; background: #faf7f2; border: 1px solid rgba(42,34,24,0.15); color: #8a7a66; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center; }
+.attach-btn { position: absolute; right: 48px; bottom: 8px; width: 34px; height: 34px; border-radius: 50%; background: #faf7f2; border: 1px solid rgba(42,34,24,0.15); color: #75664f; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center; }
 .attach-btn:hover { border-color: #b48c5a; color: #b48c5a; }
 .attach-btn svg { width: 16px; height: 16px; display: block; }
 .attach-preview { display: none; align-items: center; gap: 10px; margin-top: 10px; }
 .attach-preview.visible { display: flex; }
 .attach-preview img { width: 56px; height: 56px; object-fit: cover; border: 1px solid rgba(42,34,24,0.12); }
-.attach-preview button { background: none; border: 1px solid rgba(42,34,24,0.15); color: #8a7a66; padding: 6px 12px; font-size: 12px; cursor: pointer; }
+.attach-preview button { background: none; border: 1px solid rgba(42,34,24,0.15); color: #75664f; padding: 6px 12px; font-size: 12px; cursor: pointer; }
 .attach-preview button:hover { border-color: #b48c5a; color: #b48c5a; }
-.attach-hint { font-size: 11px; color: #8a7a66; margin-top: 8px; line-height: 1.5; }
-.mic-btn { position: absolute; right: 8px; bottom: 8px; width: 34px; height: 34px; border-radius: 50%; background: #faf7f2; border: 1px solid rgba(42,34,24,0.15); color: #8a7a66; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center; }
+.attach-hint { font-size: 11px; color: #75664f; margin-top: 8px; line-height: 1.5; }
+.mic-btn { position: absolute; right: 8px; bottom: 8px; width: 34px; height: 34px; border-radius: 50%; background: #faf7f2; border: 1px solid rgba(42,34,24,0.15); color: #75664f; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center; }
 .mic-btn:hover { border-color: #b48c5a; color: #b48c5a; }
 .mic-btn svg { width: 16px; height: 16px; display: block; }
 .mic-btn.recording { background: #b48c5a; color: white; border-color: #b48c5a; animation: micPulse 1s ease-in-out infinite; }
@@ -360,27 +435,27 @@ input[type=range] { width: 100%; accent-color: #b48c5a; margin: 12px 0 6px; curs
 .preferred-style-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .preferred-style-check { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #5a4d3d; cursor: pointer; user-select: none; }
 .preferred-style-check input { width: 15px; height: 15px; accent-color: #b48c5a; cursor: pointer; }
-.preferred-style-link { color: #8a7a66; font-size: 12px; letter-spacing: 0.3px; text-decoration: none; cursor: pointer; font-family: 'Inter', sans-serif; transition: color 0.15s; }
+.preferred-style-link { color: #75664f; font-size: 12px; letter-spacing: 0.3px; text-decoration: none; cursor: pointer; font-family: 'Inter', sans-serif; transition: color 0.15s; }
 .preferred-style-link:hover { color: #b48c5a; }
 
-.quiz-progress { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #8a7a66; margin-bottom: 20px; }
+.quiz-progress { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #75664f; margin-bottom: 20px; }
 .quiz-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .quiz-option { cursor: pointer; border: 2px solid transparent; overflow: hidden; background: none; padding: 0; font-family: 'Inter', sans-serif; transition: border-color 0.15s; }
 .quiz-option:hover { border-color: #b48c5a; }
 .quiz-option img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
 .quiz-option span { display: block; padding: 10px; font-size: 12px; text-align: center; color: #1a1208; font-family: 'Unbounded', sans-serif; }
-.quiz-result-text { font-size: 14px; color: #8a7a66; line-height: 1.7; margin-bottom: 20px; }
-.quiz-confirm-sub { font-size: 12px; color: #8a7a66; margin: 0 0 20px; }
+.quiz-result-text { font-size: 14px; color: #75664f; line-height: 1.7; margin-bottom: 20px; }
+.quiz-confirm-sub { font-size: 12px; color: #75664f; margin: 0 0 20px; }
 .quiz-confirm-btns { display: flex; gap: 12px; flex-wrap: wrap; }
 .quiz-confirm-btns .btn-gold, .quiz-confirm-btns .btn-outline { padding: 14px 24px; }
-.account-style-text { font-size: 13px; color: #8a7a66; line-height: 1.7; margin-bottom: 16px; }
+.account-style-text { font-size: 13px; color: #75664f; line-height: 1.7; margin-bottom: 16px; }
 @media (max-width: 600px) { .quiz-pair { grid-template-columns: 1fr; } }
 
 .gen-btn { width: 100%; background: #b48c5a; color: white; border: none; padding: 18px; font-size: 11px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s; margin-top: 32px; }
 .gen-btn:hover:not(:disabled) { background: #c9a06a; transform: translateY(-1px); }
 .gen-btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; }
 
-.loading { display: none; text-align: center; padding: 32px 0; color: #8a7a66; }
+.loading { display: none; text-align: center; padding: 32px 0; color: #75664f; }
 .loading.visible { display: block; }
 .loading-icon-ring { width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 50%; border: 1px solid rgba(42,34,24,0.12); display: flex; align-items: center; justify-content: center; position: relative; }
 .loading-icon-ring::before { content: ''; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid transparent; border-top-color: #b48c5a; animation: spin 1.6s linear infinite; }
@@ -399,7 +474,7 @@ input[type=range] { width: 100%; accent-color: #b48c5a; margin: 12px 0 6px; curs
 .result-label { font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: #b48c5a; margin-bottom: 16px; display: block; font-family: 'Inter', sans-serif; }
 .result-wrap img { width: calc(100% + 96px); max-width: none; margin: 0 -48px; display: block; }
 @media (max-width: 768px) { .result-wrap img { width: calc(100% + 48px); margin: 0 -24px; } }
-.download-btn { display: block; margin-top: 12px; text-align: center; background: transparent; border: 1px solid rgba(42,34,24,0.15); color: #8a7a66; padding: 12px; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.15s; text-decoration: none; }
+.download-btn { display: block; margin-top: 12px; text-align: center; background: transparent; border: 1px solid rgba(42,34,24,0.15); color: #75664f; padding: 12px; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.15s; text-decoration: none; }
 .download-btn:hover { border-color: #b48c5a; color: #b48c5a; }
 .result-actions { display: flex; gap: 10px; margin-top: 12px; }
 .result-actions .download-btn { margin-top: 0; flex: 1; font: inherit; cursor: pointer; padding: 9px; font-size: 9px; letter-spacing: 2px; }
@@ -412,13 +487,13 @@ input[type=range] { width: 100%; accent-color: #b48c5a; margin: 12px 0 6px; curs
 .edit-banner img { width: 48px; height: 48px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(42,34,24,0.12); }
 .edit-banner-text { flex: 1; display: flex; flex-direction: column; gap: 3px; }
 .edit-banner-title { font-size: 12px; font-weight: 700; color: #1a1208; }
-.edit-banner-hint { font-size: 11px; color: #8a7a66; line-height: 1.4; }
-.edit-banner-cancel { background: transparent; border: 1px solid rgba(42,34,24,0.15); color: #8a7a66; padding: 8px 12px; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; flex-shrink: 0; }
+.edit-banner-hint { font-size: 11px; color: #75664f; line-height: 1.4; }
+.edit-banner-cancel { background: transparent; border: 1px solid rgba(42,34,24,0.15); color: #75664f; padding: 8px 12px; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; flex-shrink: 0; }
 .edit-banner-cancel:hover { border-color: #b48c5a; color: #b48c5a; }
 body.edit-mode-active #uploadZone, body.edit-mode-active #storeSection, body.edit-mode-active #styleDivider, body.edit-mode-active #styleSection, body.edit-mode-active #roomSection, body.edit-mode-active #colorDivider, body.edit-mode-active #colorSection, body.edit-mode-active #budgetDivider, body.edit-mode-active #budgetSection { display: none; }
 .library-card { cursor: pointer; }
 .shops-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; margin-top: 12px; }
-.shop-btn { display: block; text-align: center; background: transparent; border: 1px solid rgba(42,34,24,0.15); color: #8a7a66; padding: 10px 6px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; transition: all 0.15s; font-family: 'Inter', sans-serif; }
+.shop-btn { display: block; text-align: center; background: transparent; border: 1px solid rgba(42,34,24,0.15); color: #75664f; padding: 10px 6px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; transition: all 0.15s; font-family: 'Inter', sans-serif; }
 .shop-btn:hover { border-color: #b48c5a; color: #b48c5a; }
 
 .hoff-products-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
@@ -432,9 +507,9 @@ body.edit-mode-active #uploadZone, body.edit-mode-active #storeSection, body.edi
 .hoff-product-info { padding: 8px 8px 10px; }
 .hoff-product-name { font-size: 10px; color: #1a1208; line-height: 1.3; margin-bottom: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .hoff-product-price { font-family: 'Unbounded', sans-serif; font-size: 11px; font-weight: 700; color: #b48c5a; }
-.hoff-replace-btn { display: block; width: 100%; margin-top: 6px; background: transparent; border: 1px solid rgba(42,34,24,0.15); color: #8a7a66; padding: 5px; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.15s; }
+.hoff-replace-btn { display: block; width: 100%; margin-top: 6px; background: transparent; border: 1px solid rgba(42,34,24,0.15); color: #75664f; padding: 5px; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.15s; }
 .hoff-replace-btn:hover { border-color: #b48c5a; color: #b48c5a; }
-.hoff-products-empty { font-size: 12px; color: #8a7a66; grid-column: 1 / -1; }
+.hoff-products-empty { font-size: 12px; color: #75664f; grid-column: 1 / -1; }
 .hoff-products-total { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; background: #2d2318; color: #f5f2ed; font-size: 14px; letter-spacing: 0.04em; }
 .hoff-products-total strong { font-size: 18px; color: #d4ad7a; font-weight: 600; letter-spacing: 0; }
 
@@ -447,11 +522,11 @@ body.edit-mode-active #uploadZone, body.edit-mode-active #storeSection, body.edi
 .library-rename-btn { background: none; border: none; color: #b48c5a; cursor: pointer; font-size: 13px; padding: 2px; flex-shrink: 0; }
 .library-rename-btn:hover { color: #8a6a3f; }
 .library-rename-input { font-size: 14px; font-weight: 700; color: #1a1208; border: 1px solid rgba(180,140,90,0.5); border-radius: 4px; padding: 2px 6px; flex: 1; min-width: 0; font-family: inherit; }
-.library-card-style { font-size: 11px; color: #8a7a66; margin-bottom: 2px; line-height: 1.3; }
-.library-card-date { font-size: 10px; color: #8a7a66; }
+.library-card-style { font-size: 11px; color: #75664f; margin-bottom: 2px; line-height: 1.3; }
+.library-card-date { font-size: 10px; color: #75664f; }
 .library-delete { position: absolute; top: 8px; right: 8px; background: rgba(26,18,8,0.7); color: white; border: none; width: 26px; height: 26px; border-radius: 50%; cursor: pointer; font-size: 13px; line-height: 1; }
 .library-delete:hover { background: #c05050; }
-.library-empty { grid-column: 1 / -1; font-size: 13px; color: #8a7a66; text-align: center; padding: 40px 0; }
+.library-empty { grid-column: 1 / -1; font-size: 13px; color: #75664f; text-align: center; padding: 40px 0; }
 @media (max-width: 560px) { .library-grid { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .library-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
 
@@ -459,8 +534,8 @@ body.edit-mode-active #uploadZone, body.edit-mode-active #storeSection, body.edi
 .popup-overlay.visible { display: flex; }
 .popup-box { background: white; border: 1px solid rgba(42,34,24,0.1); padding: 40px; max-width: 420px; width: 90%; position: relative; }
 .popup-box h3 { font-family: 'Unbounded', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 12px; color: #b48c5a; }
-.popup-box p { font-size: 13px; color: #8a7a66; line-height: 1.7; }
-.popup-close { position: absolute; top: 16px; right: 16px; background: none; border: none; color: #8a7a66; font-size: 20px; cursor: pointer; }
+.popup-box p { font-size: 13px; color: #75664f; line-height: 1.7; }
+.popup-close { position: absolute; top: 16px; right: 16px; background: none; border: none; color: #75664f; font-size: 20px; cursor: pointer; }
 .popup-box.wide { max-width: 700px; max-height: 82vh; overflow-y: auto; }
 .popup-box.dark { background: #2d2318; }
 .popup-box.dark .popup-close { color: rgba(245,242,237,0.6); }
@@ -490,7 +565,7 @@ body.edit-mode-active #uploadZone, body.edit-mode-active #storeSection, body.edi
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-item summary::after { content: '+'; font-size: 22px; font-weight: 400; color: #b48c5a; flex: none; transition: transform 0.25s ease; }
 .faq-item[open] summary::after { transform: rotate(45deg); }
-.faq-answer { padding: 0 28px 24px; margin: 0; color: #8a7a66; line-height: 1.7; font-size: 14px; }
+.faq-answer { padding: 0 28px 24px; margin: 0; color: #75664f; line-height: 1.7; font-size: 14px; }
 
 .reveal-zoom { opacity: 0; transform: scale(0.88); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(.2,.8,.3,1); }
 .reveal-zoom.in-view { opacity: 1; transform: scale(1); }
@@ -499,14 +574,21 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
 .footer-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 32px; }
 .footer-logo { font-family: 'Unbounded', sans-serif; font-size: 16px; font-weight: 900; letter-spacing: 2px; color: #1a1208; }
 .footer-logo span { color: #b48c5a; }
+.footer-brand { display: flex; flex-direction: column; gap: 14px; }
+.social-links { display: flex; gap: 10px; align-items: center; }
+.social-links a { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(180,140,90,0.35); color: #75664f; text-decoration: none; transition: color .2s, border-color .2s, background-color .2s; }
+.social-links a:hover, .social-links a:focus-visible { color: #b48c5a; border-color: #b48c5a; background: rgba(180,140,90,0.08); }
+.social-links a:focus-visible { outline: 2px solid #b48c5a; outline-offset: 2px; }
+.social-links svg { width: 17px; height: 17px; }
+@media (max-width: 600px) { .social-links a { width: 44px; height: 44px; } .social-links svg { width: 19px; height: 19px; } }
 .footer-contacts { display: flex; gap: 24px; }
 .contact-item { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
 .contact-item-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: #b48c5a; }
-.contact-item a { font-size: 11px; color: #8a7a66; letter-spacing: 0.5px; text-decoration: none; transition: color 0.2s; }
+.contact-item a { font-size: 11px; color: #75664f; letter-spacing: 0.5px; text-decoration: none; transition: color 0.2s; }
 .contact-item a:hover { color: #b48c5a; }
 .email-copy { display: inline-flex; align-items: center; gap: 6px; position: relative; }
 .email-copy-text { user-select: all; }
-.contact-item .email-copy-text { font-size: 11px; color: #8a7a66; letter-spacing: 0.5px; }
+.contact-item .email-copy-text { font-size: 11px; color: #75664f; letter-spacing: 0.5px; }
 .email-copy-btn { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border: none; background: transparent; color: inherit; opacity: 0.6; cursor: pointer; padding: 0; font-size: 13px; line-height: 1; flex-shrink: 0; }
 .email-copy-btn:hover { opacity: 1; color: #b48c5a; }
 .email-copy-tip { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%) translateY(-6px); background: #1a1208; color: #fff; font-size: 11px; padding: 4px 9px; border-radius: 4px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 5; }
@@ -517,9 +599,9 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
 .partner-email-copy .email-copy-tip { background: #1a1208; color: #f5f2ed; }
 .footer-bottom { border-top: 1px solid rgba(42,34,24,0.1); padding-top: 24px; }
 .footer-bottom-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-.footer-text { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: #8a7a66; }
+.footer-text { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: #75664f; }
 .footer-legal { display: flex; gap: 20px; }
-.footer-legal a { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: #8a7a66; text-decoration: none; cursor: pointer; transition: color 0.2s; }
+.footer-legal a { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: #75664f; text-decoration: none; cursor: pointer; transition: color 0.2s; }
 .footer-legal a:hover { color: #b48c5a; }
 .footer-requisites { font-size: 10px; color: rgba(42,34,24,0.45); letter-spacing: 0.3px; margin-top: 14px; }
 @media (max-width: 600px) { .footer-top { flex-direction: column; align-items: flex-start; gap: 20px; } .footer-contacts { flex-direction: column; gap: 12px; } .contact-item { align-items: flex-start; } .footer-legal { flex-wrap: wrap; } }
@@ -528,13 +610,13 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
 .contacts-block .contact-item { align-items: flex-start; }
 
 .account-page { padding: 140px 48px 100px; max-width: 900px; margin: 0 auto; }
-.account-back { background: none; border: none; color: #8a7a66; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; font-family: 'Inter', sans-serif; margin-bottom: 40px; padding: 0; }
+.account-back { background: none; border: none; color: #75664f; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; font-family: 'Inter', sans-serif; margin-bottom: 40px; padding: 0; }
 .account-back:hover { color: #b48c5a; }
 .account-title { font-family: 'Unbounded', sans-serif; font-size: clamp(28px, 4vw, 44px); font-weight: 900; letter-spacing: -1px; margin-bottom: 48px; color: #1a1208; }
 .account-section { margin-bottom: 56px; }
 .account-section-label { font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: #b48c5a; margin-bottom: 20px; display: block; font-family: 'Inter', sans-serif; }
 .legal-text { font-size: 13px; color: #5a4d3d; line-height: 1.8; }
-.legal-meta { font-size: 11px; color: #8a7a66; letter-spacing: 0.5px; margin: -32px 0 40px; }
+.legal-meta { font-size: 11px; color: #75664f; letter-spacing: 0.5px; margin: -32px 0 40px; }
 
 .cookie-banner { display: none; position: fixed; left: 24px; right: 24px; bottom: 24px; z-index: 600; max-width: 480px; margin: 0 auto; background: linear-gradient(180deg, #372c1e 0%, #2d2318 100%); color: #f5f2ed; padding: 28px; border-radius: 16px; border: 1px solid rgba(180,140,90,0.4); box-shadow: 0 16px 48px rgba(0,0,0,0.35); flex-direction: column; gap: 18px; }
 .cookie-banner.visible { display: flex; }
@@ -563,7 +645,7 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
 .support-chat-msg { max-width: 80%; padding: 10px 13px; border-radius: 10px; font-size: 13px; line-height: 1.5; white-space: pre-wrap; }
 .support-chat-msg.assistant { align-self: flex-start; background: #fff; border: 1px solid rgba(42,34,24,0.1); color: #1a1208; }
 .support-chat-msg.user { align-self: flex-end; background: #b48c5a; color: white; }
-.support-chat-msg.typing { align-self: flex-start; background: #fff; border: 1px solid rgba(42,34,24,0.1); color: #8a7a66; font-style: italic; }
+.support-chat-msg.typing { align-self: flex-start; background: #fff; border: 1px solid rgba(42,34,24,0.1); color: #75664f; font-style: italic; }
 .support-chat-form { display: flex; border-top: 1px solid rgba(42,34,24,0.1); }
 .support-chat-form input { flex: 1; border: none; padding: 14px 16px; font-family: 'Inter', sans-serif; font-size: 13px; color: #1a1208; }
 .support-chat-form input:focus { outline: none; }
@@ -575,19 +657,19 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
 .profile-grid .full { grid-column: 1 / -1; }
 .profile-input { width: 100%; background: #faf7f2; border: 1px solid rgba(42,34,24,0.12); padding: 14px; color: #1a1208; font-family: 'Inter', sans-serif; font-size: 13px; }
 .profile-input:focus { outline: none; border-color: #b48c5a; }
-.profile-input[readonly] { color: #8a7a66; cursor: default; }
-.profile-label { font-size: 10px; letter-spacing: 1px; color: #8a7a66; margin-bottom: 6px; display: block; }
+.profile-input[readonly] { color: #75664f; cursor: default; }
+.profile-label { font-size: 10px; letter-spacing: 1px; color: #75664f; margin-bottom: 6px; display: block; }
 .profile-save { background: #b48c5a; color: white; border: none; padding: 14px 32px; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; font-family: 'Inter', sans-serif; margin-top: 20px; transition: all 0.2s; }
 .profile-save:hover:not(:disabled) { background: #c9a06a; }
 .profile-save:disabled { opacity: 0.5; cursor: not-allowed; }
 .profile-msg { font-size: 12px; margin-top: 14px; }
 .profile-msg.success { color: #5a8060; }
 .profile-msg.error { color: #c05050; }
-.account-logout-btn { background: transparent; border: 1px solid rgba(42,34,24,0.2); color: #8a7a66; padding: 14px 32px; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s; margin-top: 8px; }
+.account-logout-btn { background: transparent; border: 1px solid rgba(42,34,24,0.2); color: #75664f; padding: 14px 32px; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s; margin-top: 8px; }
 .account-logout-btn:hover { border-color: #c05050; color: #c05050; }
 @media (max-width: 600px) { .account-page { padding: 120px 24px 80px; } .profile-grid { grid-template-columns: minmax(0,1fr); } }
 
-.tour-add-btn { background: transparent; border: 1px dashed rgba(42,34,24,0.3); color: #8a7a66; padding: 14px; width: 100%; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s; margin-bottom: 32px; }
+.tour-add-btn { background: transparent; border: 1px dashed rgba(42,34,24,0.3); color: #75664f; padding: 14px; width: 100%; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s; margin-bottom: 32px; }
 .tour-add-btn:hover { border-color: #b48c5a; color: #b48c5a; }
 
 @media (max-width: 768px) {
@@ -621,7 +703,7 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
 .onboarding-step-label { font-family: 'Unbounded', sans-serif; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #b48c5a; margin-bottom: 8px; }
 .onboarding-tooltip-text { font-family: 'Inter', sans-serif; font-size: 13.5px; line-height: 1.55; color: #1a1208; margin-bottom: 16px; }
 .onboarding-tooltip-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.onboarding-skip { font-family: 'Inter', sans-serif; font-size: 11px; color: #8a7a66; background: none; border: none; cursor: pointer; letter-spacing: 0.5px; }
+.onboarding-skip { font-family: 'Inter', sans-serif; font-size: 11px; color: #75664f; background: none; border: none; cursor: pointer; letter-spacing: 0.5px; }
 .onboarding-next { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.5px; color: #fff; background: #b48c5a; border: none; border-radius: 6px; padding: 9px 18px; cursor: pointer; }
 .onboarding-next:hover { opacity: 0.9; }
 #pagePreloader { position: fixed; inset: 0; z-index: 99999; background: #1a1208; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; transition: opacity 0.5s ease, visibility 0.5s ease; }
@@ -630,6 +712,31 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
 .preloader-word { font-family: 'Unbounded', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: #f5f2ed; opacity: 0.75; }
 @keyframes preloaderPulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.86); opacity: 0.7; } }
 @media (prefers-reduced-motion: reduce) { .preloader-mark { animation: none; } }
+
+/* --- Доступность и мобильная версия --- */
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 2px solid #b48c5a; outline-offset: 2px; }
+.form-label, .contact-item-label, .advanced-toggle-label, .budget-range-text, .hoff-product-price, .result-label, .account-section-label, .opt-btn.active, .reno-btn.active .reno-title { color: #86653c; }
+.footer-requisites { color: #75664f; }
+.hero-eyebrow, .section-eyebrow, .modal-eyebrow, .gen-stat-val { color: #86653c; }
+/* Золотые кнопки: тот же фирменный оттенок, чуть глубже, чтобы белый текст читался (контраст 4.8:1) */
+.btn-gold, .gen-btn, .auth-submit, .sidebar-btn, .cookie-banner button, .profile-save, .onboarding-next, .support-chat-form button, .support-chat-msg.user { background: #86653c; }
+.btn-gold:hover, .gen-btn:hover:not(:disabled), .auth-submit:hover, .sidebar-btn:hover, .cookie-banner button:hover, .profile-save:hover, .onboarding-next:hover, .support-chat-form button:hover { background: #745530; }
+.example-badge { color: #86653c; border-color: #86653c; }
+@media (max-width: 768px) {
+  .burger, .nav-person-btn { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+  .nav-logo, .indicator, .style-card-info, .email-copy-btn { position: relative; }
+  .nav-logo::after { content: ''; position: absolute; left: -4px; right: -4px; top: -16px; bottom: -16px; }
+  .indicator::after { content: ''; position: absolute; left: 0; right: 0; top: -21px; bottom: -21px; }
+  .style-card-info::after, .email-copy-btn::after { content: ''; position: absolute; inset: -13px; }
+  .footer-legal a, .contact-item a { display: inline-block; padding: 14px 0; }
+  .opt-btn { min-height: 44px; }
+  .color-dot { height: 44px; }
+}
+@media (max-width: 600px) {
+  .step-desc, .section-sub, .examples-note, .feat-desc, .faq-answer, .popup-box p, .upload-text { font-size: 14px; }
+  .reno-desc, .upload-hint, .attach-hint, .gen-stat-label, .opt-btn, .style-card-label, .footer-requisites, .email-copy-text, .footer-legal a, .footer-text, .feat-title, .example-tag { font-size: 12px; }
+  .example-badge, .form-label, .section-eyebrow, .contact-item-label, .advanced-toggle-label, .modal-eyebrow, .hero-eyebrow, .nav-logo { font-size: 11px; }
+}
 </style>
 </head>
 <body>
@@ -669,9 +776,9 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
     </div>
     <p class="auth-hint" id="authRecoveryHint" style="display:none"></p>
     <form id="authForm">
-      <input type="email" id="authEmail" placeholder="Email" required class="auth-input" autocomplete="email">
-      <input type="password" id="authPassword" placeholder="Пароль" required class="auth-input" minlength="6" autocomplete="current-password">
-      <input type="text" id="authCode" placeholder="Код из письма" class="auth-input" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" style="display:none" data-i18n-placeholder="auth.codePlaceholder">
+      <input type="email" id="authEmail" aria-label="Электронная почта" placeholder="Email" required class="auth-input" autocomplete="email">
+      <input type="password" id="authPassword" aria-label="Пароль" placeholder="Пароль" required class="auth-input" minlength="6" autocomplete="current-password">
+      <input type="text" id="authCode" aria-label="Код из письма" placeholder="Код из письма" class="auth-input" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" style="display:none" data-i18n-placeholder="auth.codePlaceholder">
       <a href="javascript:void(0)" class="auth-link" id="authForgotLink" onclick="switchAuthTab('reset')" data-i18n="auth.forgotPassword">Забыли пароль?</a>
       <label class="auth-consent" id="authConsentWrap1" style="display:none">
         <input type="checkbox" id="authConsent1">
@@ -726,7 +833,7 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
       </div>
       <div class="about-features">
         <div class="about-feat"><div><div class="feat-title" data-i18n="about.feat1Title">Для любой комнаты</div><div class="feat-desc" data-i18n="about.feat1Desc">Гостиная, спальня, кухня, ванная — ИИ справится с любым помещением</div></div></div>
-        <div class="about-feat"><div><div class="feat-title" data-i18n="about.feat2Title">Множество стилей</div><div class="feat-desc" data-i18n="about.feat2Desc">Скандинавский, лофт, классика, минимализм, бохо — выбирайте</div></div></div>
+        <div class="about-feat"><div><div class="feat-title" data-i18n="about.feat2Title">Множество стилей</div><div class="feat-desc" data-i18n="about.feat2Desc">Скандинавский, минимализм, лофт, классика, Japandi, бохо — выбирайте</div></div></div>
         <div class="about-feat"><div><div class="feat-title" data-i18n="about.feat3Title">Сохраняет планировку</div><div class="feat-desc" data-i18n="about.feat3Desc">ИИ следует структуре вашей комнаты — окна, двери и пропорции</div></div></div>
         <div class="about-feat"><div><div class="feat-title" data-i18n="about.feat4Title">Мебель под рукой</div><div class="feat-desc" data-i18n="about.feat4Desc">После генерации ищите похожую мебель в каталогах мебельных магазинов.</div></div></div>
       </div>
@@ -750,11 +857,11 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
       </details>
       <details class="faq-item">
         <summary data-i18n="faq.q3">Какие стили интерьера доступны?</summary>
-        <p class="faq-answer" data-i18n="faq.a3">Скандинавский, минимализм, лофт, классика, japandi, бохо — и другие варианты на выбор.</p>
+        <p class="faq-answer" data-i18n="faq.a3">Шесть стилей: скандинавский, минимализм, лофт, классика, Japandi и бохо.</p>
       </details>
       <details class="faq-item">
         <summary data-i18n="faq.q4">ИИ сохраняет реальную планировку комнаты?</summary>
-        <p class="faq-answer" data-i18n="faq.a4">Да, генерация следует структуре вашей комнаты — расположению окон, дверей и пропорциям помещения.</p>
+        <p class="faq-answer" data-i18n="faq.a4">Да, генерация следует структуре вашей комнаты — расположению окон, дверей и пропорциям помещения. Поэтому для перепланировки и чертежей сервис не подходит.</p>
       </details>
       <details class="faq-item">
         <summary data-i18n="faq.q5">Можно ли сразу купить похожую мебель?</summary>
@@ -823,7 +930,7 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
   <div class="nav-logo" style="cursor:pointer" onclick="showHome();window.scrollTo({top:0,behavior:'smooth'})">Room<span>-</span>Factory</div>
   <div class="nav-right">
     <div id="authArea"></div>
-    <button class="burger" onclick="openSidebar()">
+    <button class="burger" onclick="openSidebar()" aria-label="Открыть меню">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -838,25 +945,25 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
       <div class="slide-overlay"></div>
     </div>
     <div class="slide">
-      <div class="slide-img" style="background-image:url('images/n7Y7EV6.jpg')"></div>
+      <div class="slide-img" style="background-image:url('images/n7Y7EV6.jpg');background-image:image-set(url('images/n7Y7EV6.webp') type('image/webp'),url('images/n7Y7EV6.jpg') type('image/jpeg'))"></div>
       <div class="slide-overlay"></div>
     </div>
     <div class="slide">
-      <div class="slide-img" style="background-image:url('images/UKtBdfN.jpg')"></div>
+      <div class="slide-img" style="background-image:url('images/UKtBdfN.jpg');background-image:image-set(url('images/UKtBdfN.webp') type('image/webp'),url('images/UKtBdfN.jpg') type('image/jpeg'))"></div>
       <div class="slide-overlay"></div>
     </div>
     <div class="slide">
-      <div class="slide-img" style="background-image:url('images/287MZcF.jpg')"></div>
+      <div class="slide-img" style="background-image:url('images/287MZcF.jpg');background-image:image-set(url('images/287MZcF.webp') type('image/webp'),url('images/287MZcF.jpg') type('image/jpeg'))"></div>
       <div class="slide-overlay"></div>
     </div>
   </div>
 
   <div class="hero-content">
     <div class="hero-eyebrow" data-i18n="hero.eyebrow">AI дизайн интерьера</div>
-    <h1 class="hero-title" data-i18n-html="hero.title">Дизайн<br>вашей<span class="line2">комнаты</span></h1>
+    <h1 class="hero-title" data-i18n-html="hero.title">Дизайн<br>вашей <span class="line2">комнаты</span></h1>
     <p class="hero-sub" data-i18n="hero.sub">Загрузите фото — ИИ создаст профессиональный дизайн в любом стиле примерно за 1 минуту</p>
     <div class="hero-btns">
-      <a href="#generator" class="btn-gold" data-i18n="hero.btnCreate">Создать дизайн</a>
+      <a href="#generator" class="btn-gold" data-i18n="hero.btnCreate">Попробовать бесплатно</a>
       <a href="#examples" class="btn-outline" data-i18n="hero.btnExamples">Смотреть примеры</a>
     </div>
   </div>
@@ -887,7 +994,7 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
       </div>
       <div class="about-features">
         <div class="about-feat"><div><div class="feat-title" data-i18n="about.feat1Title">Для любой комнаты</div><div class="feat-desc" data-i18n="about.feat1Desc">Гостиная, спальня, кухня, ванная — ИИ справится с любым помещением</div></div></div>
-        <div class="about-feat"><div><div class="feat-title" data-i18n="about.feat2Title">Множество стилей</div><div class="feat-desc" data-i18n="about.feat2Desc">Скандинавский, лофт, классика, минимализм, бохо — выбирайте</div></div></div>
+        <div class="about-feat"><div><div class="feat-title" data-i18n="about.feat2Title">Множество стилей</div><div class="feat-desc" data-i18n="about.feat2Desc">Скандинавский, минимализм, лофт, классика, Japandi, бохо — выбирайте</div></div></div>
         <div class="about-feat"><div><div class="feat-title" data-i18n="about.feat3Title">Сохраняет планировку</div><div class="feat-desc" data-i18n="about.feat3Desc">ИИ следует структуре вашей комнаты — окна, двери и пропорции</div></div></div>
         <div class="about-feat"><div><div class="feat-title" data-i18n="about.feat4Title">Мебель под рукой</div><div class="feat-desc" data-i18n="about.feat4Desc">После генерации ищите похожую мебель в каталогах мебельных магазинов.</div></div></div>
       </div>
@@ -949,12 +1056,12 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
     <div class="example-card">
       <div class="example-card-imgs">
         <div class="example-img-wrap">
-          <img class="example-img" src="images/example-before-5.jpg" alt="До" loading="lazy">
+          <img class="example-img" src="images/example-before-5.jpg" alt="Комната до редизайна, пример 1" width="1280" height="711" loading="lazy" decoding="async">
           <div class="example-overlay"></div>
           <div class="example-info"><div class="example-badge" data-i18n="examples.before">До</div></div>
         </div>
         <div class="example-img-wrap">
-          <img class="example-img" src="images/example-after-5.webp" alt="После" loading="lazy">
+          <img class="example-img" src="images/example-after-5.webp" alt="Та же комната после дизайна в Room Factory, пример 1" width="1683" height="935" loading="lazy" decoding="async">
           <div class="example-overlay"></div>
           <div class="example-info"><div class="example-badge" style="color:#fff;border-color:#fff" data-i18n="examples.after">После</div></div>
         </div>
@@ -967,12 +1074,12 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
     <div class="example-card">
       <div class="example-card-imgs">
         <div class="example-img-wrap">
-          <img class="example-img" src="images/example-before-6.jpg" alt="До" loading="lazy">
+          <img class="example-img" src="images/example-before-6.jpg" alt="Комната до редизайна, пример 2" width="1280" height="710" loading="lazy" decoding="async">
           <div class="example-overlay"></div>
           <div class="example-info"><div class="example-badge" data-i18n="examples.before">До</div></div>
         </div>
         <div class="example-img-wrap">
-          <img class="example-img" src="images/example-after-6.webp" alt="После" loading="lazy">
+          <img class="example-img" src="images/example-after-6.webp" alt="Та же комната после дизайна в Room Factory, пример 2" width="1684" height="934" loading="lazy" decoding="async">
           <div class="example-overlay"></div>
           <div class="example-info"><div class="example-badge" style="color:#fff;border-color:#fff" data-i18n="examples.after">После</div></div>
         </div>
@@ -985,12 +1092,12 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
     <div class="example-card">
       <div class="example-card-imgs">
         <div class="example-img-wrap">
-          <img class="example-img" src="images/example-before-7.jpg" alt="До" loading="lazy">
+          <img class="example-img" src="images/example-before-7.jpg" alt="Комната до редизайна, пример 3" width="740" height="555" loading="lazy" decoding="async">
           <div class="example-overlay"></div>
           <div class="example-info"><div class="example-badge" data-i18n="examples.before">До</div></div>
         </div>
         <div class="example-img-wrap">
-          <img class="example-img" src="images/example-after-7.webp" alt="После" loading="lazy">
+          <img class="example-img" src="images/example-after-7.webp" alt="Та же комната после дизайна в Room Factory, пример 3" width="1448" height="1086" loading="lazy" decoding="async">
           <div class="example-overlay"></div>
           <div class="example-info"><div class="example-badge" style="color:#fff;border-color:#fff" data-i18n="examples.after">После</div></div>
         </div>
@@ -1003,12 +1110,12 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
     <div class="example-card">
       <div class="example-card-imgs">
         <div class="example-img-wrap">
-          <img class="example-img" src="images/TdgdL7I.jpg" alt="До" loading="lazy">
+          <img class="example-img" src="images/TdgdL7I.jpg" alt="Комната до редизайна, пример 4" width="960" height="1280" loading="lazy" decoding="async">
           <div class="example-overlay"></div>
           <div class="example-info"><div class="example-badge" data-i18n="examples.before">До</div></div>
         </div>
         <div class="example-img-wrap">
-          <img class="example-img" src="images/JEoTd37.jpg" alt="После" loading="lazy">
+          <img class="example-img" src="images/JEoTd37.jpg" alt="Та же комната после дизайна в Room Factory, пример 4" width="960" height="1280" loading="lazy" decoding="async">
           <div class="example-overlay"></div>
           <div class="example-info"><div class="example-badge" style="color:#fff;border-color:#fff" data-i18n="examples.after">После</div></div>
         </div>
@@ -1021,12 +1128,12 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
     <div class="example-card">
       <div class="example-card-imgs">
         <div class="example-img-wrap">
-          <img class="example-img" src="images/3bJbyOE.jpg" alt="До" loading="lazy">
+          <img class="example-img" src="images/3bJbyOE.jpg" alt="Комната до редизайна, пример 5" width="1400" height="830" loading="lazy" decoding="async">
           <div class="example-overlay"></div>
           <div class="example-info"><div class="example-badge" data-i18n="examples.before">До</div></div>
         </div>
         <div class="example-img-wrap">
-          <img class="example-img" src="images/kRff8MA.jpg" alt="После" loading="lazy">
+          <img class="example-img" src="images/kRff8MA.jpg" alt="Та же комната после дизайна в Room Factory, пример 5" width="1191" height="717" loading="lazy" decoding="async">
           <div class="example-overlay"></div>
           <div class="example-info"><div class="example-badge" style="color:#fff;border-color:#fff" data-i18n="examples.after">После</div></div>
         </div>
@@ -1071,7 +1178,7 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
             <p class="upload-text" id="uploadZoneText" data-i18n="upload.text">Загрузите фото комнаты</p>
             <p class="upload-hint" data-i18n="upload.hint">JPG или PNG, до 10 МБ</p>
           </div>
-          <input type="file" id="fileInput" accept="image/*">
+          <input type="file" id="fileInput" aria-label="Загрузить фото комнаты" accept="image/*">
 
           <div class="form-section" id="apartmentPhotosSection" style="display:none">
             <span class="form-label" data-i18n="apartment.photosLabel">Остальные фото квартиры (для стиля)</span>
@@ -1080,7 +1187,7 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
               <p class="upload-text" id="apartmentUploadText" data-i18n="apartment.uploadText">Загрузите 2–5 фото других комнат</p>
               <p class="upload-hint" data-i18n="apartment.uploadHint">JPG или PNG, до 10 МБ каждое</p>
             </div>
-            <input type="file" id="apartmentFileInput" accept="image/*" multiple style="display:none">
+            <input type="file" id="apartmentFileInput" aria-label="Загрузить фото других комнат" accept="image/*" multiple style="display:none">
           </div>
 
           <div class="form-section" id="renovationSection">
@@ -1187,7 +1294,7 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
               </div>
               <div class="budget-range-wrap">
                 <div class="budget-range-track"></div>
-                <input type="range" id="budgetSlider" class="budget-range-input" min="0" max="14" value="7" step="1">
+                <input type="range" id="budgetSlider" aria-label="Бюджет на мебель" class="budget-range-input" min="0" max="14" value="7" step="1">
               </div>
               <div class="budget-scale"><span>1 тыс.</span><span>100 тыс.</span><span>1 млн</span></div>
               <div class="budget-range-text" id="budgetRangeText">60 000 — 100 000 ₽</div>
@@ -1221,9 +1328,9 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
             <div class="form-section">
               <span class="form-label" data-i18n="form.comment">Комментарий</span>
               <div class="comment-wrap">
-                <textarea class="comment-input" id="comment" placeholder="Пожелания: больше света, место для детей, открытые полки..." data-i18n-placeholder="commentPlaceholder"></textarea>
+                <textarea class="comment-input" id="comment" aria-label="Комментарий к дизайну" placeholder="Пожелания: больше света, место для детей, открытые полки..." data-i18n-placeholder="commentPlaceholder"></textarea>
                 <button type="button" class="attach-btn" id="attachBtn" title="Прикрепить фото" data-i18n-title="attach.title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg></button>
-                <input type="file" id="attachInput" accept="image/*" style="display:none">
+                <input type="file" id="attachInput" aria-label="Прикрепить фото предмета мебели" accept="image/*" style="display:none">
                 <button type="button" class="mic-btn" id="micBtn" title="Голосовой ввод" data-i18n-title="mic.title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z"></path><path d="M19 11a7 7 0 0 1-14 0"></path><line x1="12" y1="18" x2="12" y2="22"></line><line x1="8" y1="22" x2="16" y2="22"></line></svg></button>
               </div>
               <div class="attach-preview" id="attachPreview"><img id="attachThumb" alt=""><button type="button" id="attachRemove" data-i18n="attach.remove">Убрать фото</button></div>
@@ -1249,7 +1356,7 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
 
         <div class="result-wrap" id="resultWrap">
           <span class="result-label" data-i18n="resultLabel">Ваш новый интерьер</span>
-          <img id="resultImg" src="" alt="Результат">
+          <img id="resultImg" src="" alt="Дизайн интерьера, созданный Room Factory">
           <div class="result-actions">
             <a class="download-btn" id="dlBtn" download="roomfactory.jpg" data-i18n="downloadBtn">Скачать изображение</a>
             <div class="share-menu">
@@ -1286,7 +1393,10 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
 
 <footer>
   <div class="footer-top">
-    <div class="footer-logo">Room<span>-</span>Factory</div>
+    <div class="footer-brand">
+      <div class="footer-logo">Room<span>-</span>Factory</div>
+      <div class="social-links" aria-label="Room Factory в соцсетях"><a href="https://www.instagram.com/roomfactory.ru/" target="_blank" rel="noopener me" aria-label="Room Factory в Instagram" title="Instagram: roomfactory.ru"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tiktok.com/@roomfactoryai" target="_blank" rel="noopener me" aria-label="Room Factory в TikTok" title="TikTok: @roomfactoryai"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M16.6 2h-3.4v13.3a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.4 6.4 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.4 1.3V6.5a4.5 4.5 0 0 1-4.4-4.5z"/></svg></a><a href="https://t.me/ROOMFACTORY_MANAGER" target="_blank" rel="noopener me" aria-label="Room Factory в Telegram" title="Telegram: @ROOMFACTORY_MANAGER"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M21.4 3.6 2.9 10.8c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.8c.3-1.3-.5-1.9-1.5-1.5zM8.6 13.5l9.9-6.3c.5-.3.9-.1.5.2l-8.4 7.6-.3 3.6z"/></svg></a></div>
+    </div>
     <div class="footer-contacts">
       <div class="contact-item">
         <span class="contact-item-label" data-i18n="contact.supportLabel">Поддержка</span>
@@ -1354,7 +1464,7 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
       <span class="account-section-label" data-i18n="account.emailLabel">Почта</span>
       <div class="profile-grid" style="max-width:320px">
         <div class="full">
-          <input type="text" id="accountEmailField" class="profile-input" readonly>
+          <input type="text" id="accountEmailField" aria-label="Электронная почта" class="profile-input" readonly>
         </div>
       </div>
     </div>
@@ -1365,15 +1475,15 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
         <div class="profile-grid">
           <div>
             <span class="profile-label" data-i18n="profile.firstName">Имя</span>
-            <input type="text" id="profileFirstName" class="profile-input">
+            <input type="text" id="profileFirstName" aria-label="Имя" class="profile-input">
           </div>
           <div>
             <span class="profile-label" data-i18n="profile.lastName">Фамилия</span>
-            <input type="text" id="profileLastName" class="profile-input">
+            <input type="text" id="profileLastName" aria-label="Фамилия" class="profile-input">
           </div>
           <div class="full">
             <span class="profile-label" data-i18n="profile.phone">Телефон (необязательно)</span>
-            <input type="tel" id="profilePhone" class="profile-input" placeholder="+7 900 000-00-00">
+            <input type="tel" id="profilePhone" aria-label="Телефон" class="profile-input" placeholder="+7 900 000-00-00">
           </div>
         </div>
         <button type="submit" class="profile-save" id="profileSaveBtn" data-i18n="profile.save">Сохранить</button>
@@ -1395,7 +1505,7 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
       <span class="account-section-label" data-i18n="referral.label">Пригласите друга</span>
       <p class="account-style-text" data-i18n="referral.text">Пригласите друга — вы оба получите по 1 генерации</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px">
-        <input type="text" id="referralLinkInput" class="profile-input" readonly style="flex:1;min-width:160px;border:1px solid rgba(42,34,24,0.15);border-radius:6px;padding:8px 10px;background:#faf7f2">
+        <input type="text" id="referralLinkInput" aria-label="Ваша ссылка для приглашения" class="profile-input" readonly style="flex:1;min-width:160px;border:1px solid rgba(42,34,24,0.15);border-radius:6px;padding:8px 10px;background:#faf7f2">
         <span class="email-copy" style="position:relative">
           <button type="button" class="tour-add-btn" style="max-width:150px" onclick="copyEmailToClipboard(this, document.getElementById('referralLinkInput').value)" data-i18n="referral.copyBtn">Скопировать</button>
           <span class="email-copy-tip" data-i18n="referral.copiedTip">Ссылка скопирована</span>
@@ -1661,7 +1771,7 @@ footer { padding: 48px 48px 32px; border-top: 1px solid rgba(42,34,24,0.1); back
   <div class="support-chat-messages" id="supportChatMessages"></div>
   <div class="support-chat-quick" id="supportChatQuick"></div>
   <form class="support-chat-form" id="supportChatForm">
-    <input type="text" id="supportChatInput" autocomplete="off" data-i18n-placeholder="supportChat.placeholder" placeholder="Напишите сообщение...">
+    <input type="text" id="supportChatInput" aria-label="Сообщение в поддержку" autocomplete="off" data-i18n-placeholder="supportChat.placeholder" placeholder="Напишите сообщение...">
     <button type="submit" id="supportChatSend">→</button>
   </form>
 </div>
@@ -1724,9 +1834,9 @@ const translations = {
     'sidebar.apartment': `Стиль квартиры`,
     'sidebar.try': `Создать дизайн`,
     'hero.eyebrow': `AI дизайн интерьера`,
-    'hero.title': `Посмотрите, как будет<br>выглядеть ваша комната<span class="line2"> с новой мебелью</span>`,
+    'hero.title': `Посмотрите, как будет <br>выглядеть ваша комната<span class="line2"> с новой мебелью</span>`,
     'hero.sub': `Загрузите фотографию — AI создаст интерьер и подберёт реальные товары из мебельных каталогов. Попробуйте бесплатно.`,
-    'hero.btnCreate': `Создать дизайн`,
+    'hero.btnCreate': `Попробовать бесплатно`,
     'hero.btnExamples': `Смотреть примеры`,
     'style.scandinavian': `Скандинавский`,
     'style.minimalism': `Минимализм`,
@@ -1767,7 +1877,7 @@ const translations = {
     'about.feat1Title': `Для любой комнаты`,
     'about.feat1Desc': `Гостиная, спальня, кухня, ванная — ИИ справится с любым помещением`,
     'about.feat2Title': `Множество стилей`,
-    'about.feat2Desc': `Скандинавский, лофт, классика, минимализм, бохо — выбирайте`,
+    'about.feat2Desc': `Скандинавский, минимализм, лофт, классика, Japandi, бохо — выбирайте`,
     'about.feat3Title': `Сохраняет планировку`,
     'about.feat3Desc': `ИИ следует структуре вашей комнаты — окна, двери и пропорции`,
     'about.feat4Title': `Мебель под рукой`,
@@ -1784,9 +1894,9 @@ const translations = {
     'faq.q2': `Как загрузить фото комнаты?`,
     'faq.a2': `Нажмите «Создать дизайн», сфотографируйте комнату или загрузите готовое фото — подходит снимок в любом состоянии, без специальной подготовки.`,
     'faq.q3': `Какие стили интерьера доступны?`,
-    'faq.a3': `Скандинавский, минимализм, лофт, классика, japandi, бохо — и другие варианты на выбор.`,
+    'faq.a3': `Шесть стилей: скандинавский, минимализм, лофт, классика, Japandi и бохо.`,
     'faq.q4': `ИИ сохраняет реальную планировку комнаты?`,
-    'faq.a4': `Да, генерация следует структуре вашей комнаты — расположению окон, дверей и пропорциям помещения.`,
+    'faq.a4': `Да, генерация следует структуре вашей комнаты — расположению окон, дверей и пропорциям помещения. Поэтому для перепланировки и чертежей сервис не подходит.`,
     'faq.q5': `Можно ли сразу купить похожую мебель?`,
     'faq.a5': `После генерации дизайна сервис подбирает похожую мебель из каталогов мебельных магазинов.`,
     'faq.q6': `Сколько времени занимает генерация дизайна?`,
@@ -2073,9 +2183,9 @@ const translations = {
     'sidebar.apartment': `Apartment style`,
     'sidebar.try': `Create a design`,
     'hero.eyebrow': `AI Interior Design`,
-    'hero.title': `See what your room<br>will look like<span class="line2"> with new furniture</span>`,
+    'hero.title': `See what your room <br>will look like<span class="line2"> with new furniture</span>`,
     'hero.sub': `Upload a photo — AI creates the interior and finds real products from furniture catalogs. Try it for free.`,
-    'hero.btnCreate': `Create design`,
+    'hero.btnCreate': `Try for free`,
     'hero.btnExamples': `View examples`,
     'style.scandinavian': `Scandinavian`,
     'style.minimalism': `Minimalism`,
@@ -2574,7 +2684,7 @@ function renderQuizRound() {
   const pair = document.getElementById('quizPair');
   pair.innerHTML = [a, b].map(key =>
     '<button type="button" class="quiz-option" data-key="' + key + '">' +
-      '<img src="' + randomStyleImg(key) + '" alt="">' +
+      '<img src="' + randomStyleImg(key) + '" alt="Пример интерьера в стиле ' + t('style.' + key) + '" loading="lazy">' +
       '<span>' + t('style.' + key) + '</span>' +
     '</button>'
   ).join('');
@@ -7069,7 +7179,7 @@ document.getElementById('fileInput').addEventListener('change', e => {
   reader.onload = ev => {
     const z = document.getElementById('uploadZone');
     z.classList.add('has-image');
-    z.innerHTML = '<img src="'+ev.target.result+'" alt="Room photo">';
+    z.innerHTML = '<img src="'+ev.target.result+'" alt="Загруженное фото комнаты">';
   };
   reader.readAsDataURL(file);
   const btn = document.getElementById('genBtn');

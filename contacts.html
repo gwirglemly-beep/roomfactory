@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Контакты — Room Factory</title>
+<meta name="description" content="Контакты Room Factory: поддержка help@room-factory.ru, реклама и сотрудничество center@room-factory.ru, Telegram @ROOMFACTORY_MANAGER. Ответим на вопросы.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://room-factory.ru/contacts.html">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -11,10 +12,10 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <style>
-@font-face { font-family: 'Inter'; src: url('fonts/inter-cyrillic.woff2') format('woff2'); unicode-range: U+0400-04FF; font-weight: 100 900; }
-@font-face { font-family: 'Inter'; src: url('fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0000-00FF; font-weight: 100 900; }
-@font-face { font-family: 'Unbounded'; src: url('fonts/unbounded-cyrillic.woff2') format('woff2'); unicode-range: U+0400-04FF; font-weight: 200 900; }
-@font-face { font-family: 'Unbounded'; src: url('fonts/unbounded-latin.woff2') format('woff2'); unicode-range: U+0000-00FF; font-weight: 200 900; }
+@font-face { font-family: 'Inter'; src: url('fonts/inter-cyrillic.woff2') format('woff2'); font-display: swap; unicode-range: U+0400-04FF; font-weight: 100 900; }
+@font-face { font-family: 'Inter'; src: url('fonts/inter-latin.woff2') format('woff2'); font-display: swap; unicode-range: U+0000-00FF; font-weight: 100 900; }
+@font-face { font-family: 'Unbounded'; src: url('fonts/unbounded-cyrillic.woff2') format('woff2'); font-display: swap; unicode-range: U+0400-04FF; font-weight: 200 900; }
+@font-face { font-family: 'Unbounded'; src: url('fonts/unbounded-latin.woff2') format('woff2'); font-display: swap; unicode-range: U+0000-00FF; font-weight: 200 900; }
 :root { --bg:#f5f2ed; --card:#fffdf9; --ink:#1a1208; --muted:#6b5d4a; --gold:#b48c5a; --dark:#2d2318; --line:#e6ded2; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { background: var(--bg); color: var(--ink); font-family: 'Inter', Arial, sans-serif; line-height: 1.55; }
@@ -36,6 +37,14 @@ h1 { font-family: 'Unbounded', Arial, sans-serif; font-size: clamp(28px, 5vw, 44
 .email-copy-tip.visible { opacity: 1; }
 footer { margin-top: 36px; color: var(--muted); font-size: 13px; display: flex; flex-direction: column; gap: 8px; }
 footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+.social-links { display: flex; gap: 10px; align-items: center; }
+.social-links a { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(180,140,90,0.35); color: #8a7a66; text-decoration: none; transition: color .2s, border-color .2s, background-color .2s; }
+.social-links a:hover, .social-links a:focus-visible { color: #b48c5a; border-color: #b48c5a; background: rgba(180,140,90,0.08); }
+.social-links a:focus-visible { outline: 2px solid #b48c5a; outline-offset: 2px; }
+.social-links svg { width: 17px; height: 17px; }
+@media (max-width: 600px) { .social-links a { width: 44px; height: 44px; } .social-links svg { width: 19px; height: 19px; } }
+footer .social-links a { color: #8a7a66; }
+footer .social-links a:hover { color: #b48c5a; }
 footer a { color: var(--gold); }
 @media (max-width: 760px) { .points { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .wrap { padding: 20px 16px 48px; } }
@@ -84,6 +93,7 @@ footer a { color: var(--gold); }
   </div>
 
   <footer>
+    <div class="social-links" aria-label="Room Factory в соцсетях"><a href="https://www.instagram.com/roomfactory.ru/" target="_blank" rel="noopener me" aria-label="Room Factory в Instagram" title="Instagram: roomfactory.ru"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tiktok.com/@roomfactoryai" target="_blank" rel="noopener me" aria-label="Room Factory в TikTok" title="TikTok: @roomfactoryai"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M16.6 2h-3.4v13.3a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.4 6.4 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.4 1.3V6.5a4.5 4.5 0 0 1-4.4-4.5z"/></svg></a><a href="https://t.me/ROOMFACTORY_MANAGER" target="_blank" rel="noopener me" aria-label="Room Factory в Telegram" title="Telegram: @ROOMFACTORY_MANAGER"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M21.4 3.6 2.9 10.8c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.8c.3-1.3-.5-1.9-1.5-1.5zM8.6 13.5l9.9-6.3c.5-.3.9-.1.5.2l-8.4 7.6-.3 3.6z"/></svg></a></div>
     <nav>
       <a href="/tariffs.html">Тарифы</a>
       <a href="/privacy.html">Политика конфиденциальности</a>
